@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programa Arca – Serra/ES</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;0,900;1,300;1,500;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root{
+  --ink:#1A1A18;--ink2:#3D3D3A;--ink3:#6B6B67;--ink4:#9A9A96;
+  --cream:#F7F4ED;--cream2:#EDE9DE;--cream3:#E0DACE;
+  --sage:#2D5A3D;--sage2:#3D7A53;--sage3:#52A36B;--sage4:#8DC9A1;--sage5:#C5E8D0;--sage6:#EBF5EE;
+  --rust:#C45C2E;--rust2:#E07048;--rust3:#F5C4A8;--rust4:#FDF0E8;
+  --sky:#1E5A8A;--sky2:#2E7AB8;--sky3:#A8CEEC;--sky4:#EBF4FB;
+  --amber:#B07A1A;--amber2:#D4973A;--amber3:#F5D89A;--amber4:#FEF7E8;
+  --red:#9B2020;--red2:#C93535;--red3:#F5A8A8;--red4:#FEF0F0;
+  --white:#FFFFFF;
+  --f-display:'Fraunces',serif;
+  --f-body:'DM Sans',sans-serif;
+  --r4:4px;--r8:8px;--r12:12px;--r16:16px;--r24:24px;--r32:32px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.06);
+  --shadow:0 2px 8px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.08);
+  --shadow-lg:0 8px 24px rgba(0,0,0,.1),0 24px 64px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--f-body);background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+
+/* ─── PAGE ENGINE ─── */
+.page{display:none;}
+.page.on{display:block;animation:rise .4s cubic-bezier(.22,.68,0,1.2) forwards;}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── NAV ─── */
+#nav{position:fixed;inset:0 0 auto 0;z-index:900;transition:all .3s;}
+#nav.scrolled,#nav.solid{background:rgba(26,26,24,.96);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.07);}
+.nav-wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem;height:64px;display:flex;align-items:center;gap:1rem;}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;margin-right:auto;}
+.nav-logo-badge{width:38px;height:38px;border-radius:10px;background:var(--sage);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.nav-logo-text{display:flex;flex-direction:column;}
+.nav-logo-name{font-family:var(--f-display);font-size:17px;font-weight:700;color:#fff;line-height:1;}
+.nav-logo-sub{font-size:9.5px;color:rgba(255,255,255,.5);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-btn{background:none;border:none;padding:7px 14px;border-radius:30px;font-family:var(--f-body);font-size:13.5px;font-weight:500;color:rgba(255,255,255,.75);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nav-btn:hover,.nav-btn.on{color:#fff;background:rgba(255,255,255,.1);}
+.nav-cta{background:var(--rust);color:#fff;padding:8px 18px;border-radius:30px;border:none;font-family:var(--f-body);font-size:13.5px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nav-cta:hover{background:var(--rust2);}
+.nav-burger{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;}
+.nav-profile{width:34px;height:34px;border-radius:50%;background:var(--sage);color:#fff;border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--f-display);}
+
+/* ─── BUTTONS ─── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:30px;font-family:var(--f-body);font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s;text-decoration:none;line-height:1;}
+.btn:hover{transform:translateY(-1px);}
+.btn-ink{background:var(--ink);color:#fff;}
+.btn-ink:hover{background:var(--ink2);}
+.btn-sage{background:var(--sage);color:#fff;}
+.btn-sage:hover{background:var(--sage2);}
+.btn-rust{background:var(--rust);color:#fff;}
+.btn-rust:hover{background:var(--rust2);}
+.btn-sky{background:var(--sky);color:#fff;}
+.btn-sky:hover{background:var(--sky2);}
+.btn-ghost-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35);}
+.btn-ghost-w:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6);}
+.btn-ghost-ink{background:transparent;color:var(--ink);border:1.5px solid var(--cream3);}
+.btn-ghost-ink:hover{background:var(--cream2);}
+.btn-ghost-sage{background:transparent;color:var(--sage);border:1.5px solid var(--sage4);}
+.btn-ghost-sage:hover{background:var(--sage6);}
+.btn-sm{padding:8px 16px;font-size:13px;}
+.btn-lg{padding:14px 28px;font-size:15px;}
+.btn-full{width:100%;justify-content:center;}
+.btn-cream{background:var(--cream);color:var(--ink);}
+.btn-cream:hover{background:var(--cream2);}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;padding:6rem 1.5rem 4rem;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,#0d1f14 0%,#1a3222 40%,#0f2018 100%);}
+.hero-rings{position:absolute;inset:0;overflow:hidden;}
+.hero-ring{position:absolute;border-radius:50%;border:1px solid rgba(93,163,107,.08);}
+.hero-ring:nth-child(1){width:800px;height:800px;top:-200px;right:-200px;}
+.hero-ring:nth-child(2){width:1100px;height:1100px;top:-350px;right:-350px;}
+.hero-ring:nth-child(3){width:1400px;height:1400px;top:-500px;right:-500px;}
+.hero-leaves{position:absolute;inset:0;opacity:.06;background-image:radial-gradient(circle at 70% 30%,rgba(93,163,107,1),transparent 50%);}
+.hero-grain{position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");background-size:200px 200px;}
+.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;width:100%;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(93,163,107,.15);border:1px solid rgba(93,163,107,.25);padding:5px 14px;border-radius:30px;font-size:12px;font-weight:500;color:var(--sage4);letter-spacing:.5px;margin-bottom:1.5rem;}
+.hero h1{font-family:var(--f-display);font-size:clamp(3.2rem,8vw,6.5rem);font-weight:300;color:#fff;line-height:1.0;letter-spacing:-2px;margin-bottom:1.5rem;}
+.hero h1 strong{font-weight:700;}
+.hero h1 em{font-style:italic;color:var(--sage4);}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,.6);line-height:1.8;max-width:500px;margin-bottom:2.5rem;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:5rem;}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.08);padding-top:2.5rem;gap:2rem;}
+.hstat-n{font-family:var(--f-display);font-size:2.6rem;font-weight:700;color:#fff;line-height:1;}
+.hstat-l{font-size:12px;color:rgba(255,255,255,.4);margin-top:5px;letter-spacing:.3px;}
+.hstat-d{font-size:11.5px;color:var(--sage4);margin-top:4px;font-weight:500;}
+
+/* ─── SECTION ANATOMY ─── */
+.sec{padding:5rem 1.5rem;}
+.sec-sm{padding:3rem 1.5rem;}
+.w{max-width:1200px;margin:0 auto;}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--sage2);margin-bottom:.6rem;}
+.h2{font-family:var(--f-display);font-size:clamp(2rem,4vw,3.2rem);font-weight:500;color:var(--ink);line-height:1.12;margin-bottom:.8rem;letter-spacing:-1px;}
+.h3{font-family:var(--f-display);font-size:1.6rem;font-weight:500;color:var(--ink);letter-spacing:-.5px;}
+.lead{color:var(--ink3);font-size:1rem;line-height:1.75;max-width:540px;}
+
+/* ─── PAGE HEADER ─── */
+.ph{padding:7rem 1.5rem 3rem;position:relative;overflow:hidden;}
+.ph::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:var(--cream);clip-path:ellipse(55% 100% at 50% 100%);}
+.ph-in{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+.ph.sage{background:linear-gradient(140deg,#172F1E,var(--sage));}
+.ph.rust{background:linear-gradient(140deg,#5C2010,var(--rust));}
+.ph.sky{background:linear-gradient(140deg,#0D2E47,var(--sky));}
+.ph.amber{background:linear-gradient(140deg,#3D2500,var(--amber2));}
+.ph.ink{background:linear-gradient(140deg,#0a0a09,#333330);}
+.ph.purple{background:linear-gradient(140deg,#2A1A4A,#5A3A9A);}
+.bc{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,255,255,.45);margin-bottom:1rem;}
+.bc span{cursor:pointer;transition:color .2s;}
+.bc span:hover{color:rgba(255,255,255,.85);}
+.bc-sep{opacity:.3;}
+.ph h1{font-family:var(--f-display);font-size:clamp(2.2rem,5vw,4rem);color:#fff;font-weight:500;letter-spacing:-1.5px;line-height:1.08;margin-bottom:.7rem;}
+.ph p{color:rgba(255,255,255,.65);font-size:.975rem;line-height:1.75;max-width:560px;}
+.ph-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.2rem;}
+
+/* ─── CARDS ─── */
+.card{background:var(--white);border-radius:var(--r16);border:1px solid var(--cream3);padding:1.75rem;}
+.card-sm{padding:1.25rem 1.5rem;}
+.card:hover{border-color:var(--cream2);}
+
+/* ─── GRID ─── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;}
+.gauto{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;}
+.gauto-sm{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;}
+
+/* ─── FORMS ─── */
+.fld{display:flex;flex-direction:column;gap:5px;}
+.fld label{font-size:11.5px;font-weight:600;color:var(--ink3);letter-spacing:.3px;text-transform:uppercase;}
+.fld input,.fld select,.fld textarea{border:1.5px solid var(--cream3);border-radius:var(--r8);padding:10px 13px;font-family:var(--f-body);font-size:14px;color:var(--ink);background:var(--white);outline:none;transition:all .2s;}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--sage3);box-shadow:0 0 0 3px rgba(82,163,107,.12);}
+.fld textarea{resize:vertical;min-height:88px;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.full{grid-column:1/-1;}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--ink4);}
+
+/* ─── BADGE ─── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap;}
+.bg{background:var(--sage6);color:var(--sage);}
+.bo{background:var(--rust4);color:var(--rust);}
+.bb{background:var(--sky4);color:var(--sky);}
+.ba{background:var(--amber4);color:var(--amber);}
+.br{background:var(--red4);color:var(--red2);}
+.bgr{background:var(--cream2);color:var(--ink3);}
+.badge-dot{width:6px;height:6px;border-radius:50%;display:inline-block;}
+
+/* ─── TABS ─── */
+.tbar{display:flex;gap:4px;border-bottom:1.5px solid var(--cream3);margin-bottom:1.8rem;overflow-x:auto;scrollbar-width:none;}
+.tbar::-webkit-scrollbar{display:none;}
+.tab{background:none;border:none;padding:10px 18px;font-family:var(--f-body);font-size:13.5px;font-weight:500;color:var(--ink4);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1.5px;white-space:nowrap;transition:all .2s;}
+.tab.on,.tab:hover{color:var(--sage);}
+.tab.on{border-bottom-color:var(--sage);color:var(--sage);font-weight:600;}
+.tp{display:none;}
+.tp.on{display:block;}
+
+/* ─── ALERT ─── */
+.alrt{padding:12px 16px;border-radius:var(--r8);font-size:13.5px;display:flex;gap:10px;line-height:1.65;margin-bottom:1.2rem;}
+.alrt-info{background:var(--sky4);border-left:3px solid var(--sky2);color:var(--sky);}
+.alrt-warn{background:var(--amber4);border-left:3px solid var(--amber2);color:var(--amber);}
+.alrt-ok{background:var(--sage6);border-left:3px solid var(--sage3);color:var(--sage);}
+.alrt-err{background:var(--red4);border-left:3px solid var(--red2);color:var(--red);}
+
+/* ─── UPLOAD ZONE ─── */
+.upload-zone{border:2px dashed var(--cream3);border-radius:var(--r12);padding:2rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--cream);}
+.upload-zone:hover{border-color:var(--sage4);background:var(--sage6);}
+.upload-zone-icon{font-size:2rem;margin-bottom:.5rem;}
+.upload-zone p{font-size:.875rem;color:var(--ink3);}
+
+/* ─── TABLE ─── */
+.twrap{border-radius:var(--r12);overflow:hidden;border:1px solid var(--cream3);}
+table{width:100%;border-collapse:collapse;background:var(--white);}
+thead tr{background:var(--cream);}
+th{padding:11px 15px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--ink3);text-align:left;}
+td{padding:12px 15px;font-size:13.5px;border-top:1px solid var(--cream);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--cream);}
+
+/* ─── STEPS ─── */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;}
+.steps::before{content:'';position:absolute;top:26px;left:10%;right:10%;height:1.5px;background:linear-gradient(90deg,var(--sage5),var(--sage3));}
+.step{display:flex;flex-direction:column;align-items:center;gap:.6rem;z-index:1;position:relative;}
+.step-n{width:52px;height:52px;border-radius:50%;background:var(--sage);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:18px;font-weight:700;border:3px solid var(--cream);box-shadow:0 0 0 2px var(--sage3);}
+.step h4{font-size:.82rem;font-weight:600;text-align:center;color:var(--ink2);}
+.step p{font-size:.75rem;color:var(--ink4);text-align:center;line-height:1.5;}
+
+/* ─── ANIMAL CARD ─── */
+.acard{background:var(--white);border-radius:var(--r16);border:1px solid var(--cream3);overflow:hidden;transition:all .28s;cursor:pointer;position:relative;}
+.acard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--cream2);}
+.acard-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden;}
+.acard-img.dog{background:linear-gradient(135deg,#e8f2dc,#c8dca8);}
+.acard-img.cat{background:linear-gradient(135deg,#fde8dc,#f5c4a8);}
+.acard-img.mix{background:linear-gradient(135deg,#e0dce8,#c4b8d8);}
+.acard-fav{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s;}
+.acard-fav:hover{transform:scale(1.15);}
+.acard-body{padding:1.2rem;}
+.acard-name{font-family:var(--f-display);font-size:1.2rem;font-weight:600;margin-bottom:.25rem;letter-spacing:-.3px;}
+.acard-info{font-size:.8rem;color:var(--ink3);line-height:1.6;margin-bottom:.75rem;}
+.acard-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.85rem;}
+.acard-org{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--ink4);padding-top:.75rem;border-top:1px solid var(--cream);}
+
+/* ─── INSTRUTOR CARD ─── */
+.instr-card{background:var(--white);border-radius:var(--r12);border:2px solid transparent;padding:1.25rem;text-align:center;cursor:pointer;transition:all .2s;}
+.instr-card:hover{border-color:var(--sage4);box-shadow:var(--shadow-sm);}
+.instr-card.sel{border-color:var(--sage);background:var(--sage6);}
+.instr-av{width:62px;height:62px;border-radius:50%;margin:0 auto .75rem;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:20px;font-weight:700;}
+.instr-name{font-weight:600;font-size:.9rem;margin-bottom:.2rem;}
+.instr-spec{font-size:.76rem;color:var(--ink3);}
+.stars{color:#E8A020;font-size:12px;margin:.35rem 0;}
+.review-count{font-size:.72rem;color:var(--ink4);}
+
+/* ─── TIMELINE ─── */
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{display:flex;gap:1rem;padding-bottom:1.5rem;position:relative;}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:15px;top:32px;bottom:0;width:1.5px;background:var(--cream3);}
+.tl-dot{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;z-index:1;}
+.tl-dot.sage{background:var(--sage6);border:2px solid var(--sage4);}
+.tl-dot.rust{background:var(--rust4);border:2px solid var(--rust3);}
+.tl-dot.sky{background:var(--sky4);border:2px solid var(--sky3);}
+.tl-dot.amber{background:var(--amber4);border:2px solid var(--amber3);}
+.tl-content{flex:1;padding-top:.25rem;}
+.tl-title{font-size:.9rem;font-weight:600;color:var(--ink2);margin-bottom:.15rem;}
+.tl-sub{font-size:.78rem;color:var(--ink4);line-height:1.5;}
+
+/* ─── PROGRESS ─── */
+.pbar{height:8px;background:var(--cream2);border-radius:4px;overflow:hidden;}
+.pfill{height:100%;border-radius:4px;background:var(--sage);transition:width .7s ease;}
+.pfill.warn{background:var(--amber2);}
+.pfill.danger{background:var(--red2);}
+
+/* ─── MODAL ─── */
+.mbk{position:fixed;inset:0;background:rgba(15,20,15,.6);z-index:1000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.mbk.on{display:flex;}
+.mbox{background:var(--cream);border-radius:var(--r24);padding:2.25rem;max-width:560px;width:93%;max-height:90vh;overflow-y:auto;animation:mrise .3s cubic-bezier(.22,.68,0,1.2);border:1px solid var(--cream3);}
+@keyframes mrise{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.4rem;}
+.mhead h2{font-family:var(--f-display);font-size:1.5rem;font-weight:500;letter-spacing:-.5px;}
+.mclose{width:30px;height:30px;border-radius:50%;background:var(--cream2);border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--ink3);transition:background .2s;}
+.mclose:hover{background:var(--cream3);}
+
+/* ─── TOAST ─── */
+.tstack{position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.toast{background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r12);font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:9px;max-width:300px;transform:translateX(120%);transition:transform .32s cubic-bezier(.22,.68,0,1.2);pointer-events:all;border:1px solid rgba(255,255,255,.08);}
+.toast.on{transform:translateX(0);}
+.toast.s{background:var(--sage);}
+.toast.w{background:var(--amber);}
+.toast.e{background:var(--red2);}
+
+/* ─── DASHBOARD ─── */
+.dstat{background:var(--white);border-radius:var(--r12);border:1px solid var(--cream3);padding:1.35rem 1.5rem;}
+.dstat-n{font-family:var(--f-display);font-size:2.4rem;font-weight:700;line-height:1;}
+.dstat-l{font-size:12px;color:var(--ink4);margin-top:3px;}
+.dstat-d{font-size:12px;font-weight:600;margin-top:5px;}
+.up{color:var(--sage2);}
+.dn{color:var(--red2);}
+
+/* ─── FILTER BAR ─── */
+.fbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:1rem 1.5rem;background:var(--white);border-radius:var(--r12);border:1px solid var(--cream3);margin-bottom:2rem;}
+.fbar select{border:1.5px solid var(--cream3);border-radius:30px;padding:7px 14px;font-family:var(--f-body);font-size:13px;background:var(--white);outline:none;color:var(--ink2);}
+.fbar-results{margin-left:auto;font-size:13px;color:var(--ink4);}
+
+/* ─── QUEUE INDICATOR ─── */
+.queue-pos{display:flex;gap:5px;align-items:center;margin:1rem 0;}
+.queue-dot{width:28px;height:28px;border-radius:50%;background:var(--cream2);border:2px solid var(--cream3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--ink3);flex-shrink:0;}
+.queue-dot.active{background:var(--sage);border-color:var(--sage2);color:#fff;}
+.queue-dot.past{background:var(--sage6);border-color:var(--sage4);color:var(--sage);}
+
+/* ─── RATING ─── */
+.rate-stars{display:flex;gap:5px;margin:.5rem 0;}
+.rate-star{font-size:22px;cursor:pointer;transition:transform .15s;color:var(--cream3);}
+.rate-star.lit{color:#E8A020;}
+.rate-star:hover{transform:scale(1.2);}
+
+/* ─── ELIGIBILITY ─── */
+.elig-item{display:flex;align-items:center;gap:12px;padding:.8rem;border-radius:var(--r8);margin-bottom:8px;}
+.elig-item.ok{background:var(--sage6);}
+.elig-item.warn{background:var(--amber4);}
+.elig-item.fail{background:var(--red4);}
+.elig-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.elig-item.ok .elig-icon{background:var(--sage5);}
+.elig-item.warn .elig-icon{background:var(--amber3);}
+.elig-item.fail .elig-icon{background:var(--red3);}
+.elig-text{font-size:.85rem;font-weight:500;}
+
+/* ─── NOTIF BADGE ─── */
+.notif-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--rust);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);}
+
+/* ─── HOME FEATURES ─── */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.feat{background:var(--white);border-radius:var(--r16);padding:2rem 1.75rem;cursor:pointer;transition:all .26s;border:1px solid var(--cream3);position:relative;overflow:hidden;}
+.feat::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:4px 0 0 4px;}
+.feat.sage::before{background:var(--sage);}
+.feat.rust::before{background:var(--rust);}
+.feat.sky::before{background:var(--sky);}
+.feat.amber::before{background:var(--amber);}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.feat-icon{font-size:2rem;margin-bottom:1rem;}
+.feat h3{font-family:var(--f-display);font-size:1.35rem;font-weight:600;margin-bottom:.4rem;letter-spacing:-.3px;}
+.feat p{font-size:.87rem;line-height:1.7;color:var(--ink3);}
+.feat-arr{position:absolute;bottom:1.3rem;right:1.3rem;width:28px;height:28px;border-radius:50%;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:12px;transition:transform .2s;}
+.feat:hover .feat-arr{transform:translate(2px,-2px);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr;}.steps{grid-template-columns:1fr;gap:.8rem;}.steps::before{display:none;}.hero-stats{grid-template-columns:1fr 1fr;}.nav-links{display:none;}.nav-burger{display:block;}}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr;}.hero h1{font-size:3rem;letter-spacing:-1px;}.ph h1{font-size:2.2rem;}.gauto,.gauto-sm{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.gauto,.gauto-sm{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ╔══ NAV ══╗ -->
+<nav id="nav">
+  <div class="nav-wrap">
+    <div class="nav-logo" onclick="go('home')">
+      <div class="nav-logo-badge">🐾</div>
+      <div class="nav-logo-text"><span class="nav-logo-name">Arca</span><span class="nav-logo-sub">Serra · ES</span></div>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" id="nl-cast" onclick="go('castracao')">Castração</button>
+      <button class="nav-btn" id="nl-adoc" onclick="go('adocao')">Adoção</button>
+      <button class="nav-btn" id="nl-resg" onclick="go('resgate')">Resgate</button>
+      <button class="nav-btn" id="nl-agnd" onclick="go('agenda')">Agenda</button>
+      <button class="nav-btn" id="nl-inst" onclick="go('instrutor')">Instrutores</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="nav-btn" id="nl-area" onclick="go('minha-area')" style="position:relative;">Minha Área<span class="notif-badge">3</span></button>
+      <button class="nav-cta" onclick="go('castracao')">+ Cadastrar</button>
+      <div class="nav-profile" onclick="go('minha-area')">MJ</div>
+    </div>
+    <button class="nav-burger" onclick="toast('Menu mobile em breve!','w')">☰</button>
+  </div>
+</nav>
+
+<!-- ╔══ HOME ══╗ -->
+<div id="pg-home" class="page on">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-rings"><div class="hero-ring"></div><div class="hero-ring"></div><div class="hero-ring"></div></div>
+    <div class="hero-leaves"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-inner">
+      <div class="hero-tag"><span style="width:7px;height:7px;border-radius:50%;background:var(--sage3);display:inline-block;"></span>Prefeitura Municipal da Serra · ES</div>
+      <h1>Cada vida<br><em>importa.</em><br><strong>Cada lar</strong><br>também.</h1>
+      <p class="hero-desc">Sistema integrado de castração gratuita, adoção responsável e resgate animal. Juntos cuidamos do bem-estar em Serra, Espírito Santo.</p>
+      <div class="hero-actions">
+        <button class="btn btn-cream btn-lg" onclick="go('castracao')">🐶 Castrar gratuitamente</button>
+        <button class="btn btn-ghost-w btn-lg" onclick="go('adocao')">❤️ Encontrar um animal</button>
+        <button class="btn btn-ghost-w btn-lg" onclick="go('resgate')">🚨 Registrar resgate</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-n">2.840</div><div class="hstat-l">Castrações</div><div class="hstat-d">↑ +124 este mês</div></div>
+        <div><div class="hstat-n">1.120</div><div class="hstat-l">Adoções</div><div class="hstat-d">↑ +38 este mês</div></div>
+        <div><div class="hstat-n">380</div><div class="hstat-l">Resgates</div><div class="hstat-d">↑ +12 este mês</div></div>
+        <div><div class="hstat-n">48</div><div class="hstat-l">Instrutores</div><div class="hstat-d">↑ +3 novos</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--white);">
+    <div class="w">
+      <div style="max-width:600px;margin:0 auto 3.5rem;text-align:center;">
+        <div class="eyebrow">Como posso ajudar?</div>
+        <h2 class="h2">Escolha o serviço</h2>
+        <p class="lead" style="margin:0 auto;">Atendemos cidadãos, ONGs, protetores independentes e instrutores veterinários.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat sage" onclick="go('castracao')"><div class="feat-icon">✂️</div><h3>Castração</h3><p>Cadastre, escolha o local e o instrutor. Processo 100% gratuito com acompanhamento em tempo real.</p><div class="feat-arr">→</div></div>
+        <div class="feat rust" onclick="go('adocao')"><div class="feat-icon">🏠</div><h3>Adoção</h3><p>Perfis completos de animais verificados por ONGs, protetores e pelo próprio programa.</p><div class="feat-arr">→</div></div>
+        <div class="feat sky" onclick="go('resgate')"><div class="feat-icon">🚨</div><h3>Resgate</h3><p>Denuncie maus-tratos ou reporte emergências. Priorização automática por urgência.</p><div class="feat-arr">→</div></div>
+        <div class="feat amber" onclick="go('agenda')"><div class="feat-icon">📅</div><h3>Agenda</h3><p>Eventos educativos, feiras de adoção e workshops com confirmação de presença online.</p><div class="feat-arr">→</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANIMAIS EM DESTAQUE -->
+  <section class="sec" style="background:var(--cream);">
+    <div class="w">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;">
+        <div><div class="eyebrow">Prontos para um lar</div><h2 class="h2" style="margin:0;">Animais em destaque</h2></div>
+        <button class="btn btn-ghost-sage" onclick="go('adocao')">Ver todos →</button>
+      </div>
+      <div class="gauto">
+        <div class="acard" onclick="openAnimal('Bolinha','dog','Cão · SRD · Macho · 3 anos','14kg · Porte médio','Castrado, vacinado. Adora brincar ao ar livre e se dá bem com crianças e outros cães.','ONG Patinhas Felizes')">
+          <div class="acard-img dog">🐕<button class="acard-fav" onclick="event.stopPropagation();this.textContent='❤️';toast('Salvo nos favoritos!','s')">🤍</button></div>
+          <div class="acard-body"><div class="acard-name">Bolinha</div><div class="acard-info">Cão · SRD · Macho · 3 anos · 14kg</div><div class="acard-tags"><span class="badge bg">Castrado</span><span class="badge bb">Vacinado</span></div><button class="btn btn-rust btn-sm btn-full">❤️ Quero adotar</button><div class="acard-org">🤝 <span>ONG Patinhas Felizes</span></div></div>
+        </div>
+        <div class="acard" onclick="openAnimal('Mia','cat','Gato · Siamês · Fêmea · 1 ano','3,5kg · Porte pequeno','Gatinha dócil, castrada e vacinada. Ideal para apartamento. Muito carinhosa.','Protetora Ana Lima')">
+          <div class="acard-img cat">🐈<button class="acard-fav" onclick="event.stopPropagation();this.textContent='❤️';toast('Salvo nos favoritos!','s')">🤍</button></div>
+          <div class="acard-body"><div class="acard-name">Mia</div><div class="acard-info">Gato · Siamês · Fêmea · 1 ano · 3,5kg</div><div class="acard-tags"><span class="badge bg">Castrada</span><span class="badge bb">Vacinada</span></div><button class="btn btn-rust btn-sm btn-full">❤️ Quero adotar</button><div class="acard-org">🛡️ <span>Protetora Ana Lima</span></div></div>
+        </div>
+        <div class="acard" onclick="openAnimal('Pretinho','dog','Cão · SRD · Macho · 6 meses','4kg · Filhote','Filhote brincalhão e curioso. Muito enérgico, ideal para famílias com crianças.','Programa Arca')">
+          <div class="acard-img dog" style="background:linear-gradient(135deg,#e0dce8,#c8c0d8);">🐶<button class="acard-fav" onclick="event.stopPropagation();this.textContent='❤️';toast('Salvo nos favoritos!','s')">🤍</button></div>
+          <div class="acard-body"><div class="acard-name">Pretinho</div><div class="acard-info">Cão · SRD · Macho · 6 meses · 4kg</div><div class="acard-tags"><span class="badge bb">Vacinado</span><span class="badge bo">Filhote</span></div><button class="btn btn-rust btn-sm btn-full">❤️ Quero adotar</button><div class="acard-org">🏛️ <span>Programa Arca</span></div></div>
+        </div>
+        <div class="acard" onclick="openAnimal('Luna','cat','Gato · Persa · Fêmea · 2 anos','4kg · Porte pequeno','Gata calma e independente. Perfeita para lares tranquilos. Vacinada e vermifugada.','ONG Patinhas Felizes')">
+          <div class="acard-img cat" style="background:linear-gradient(135deg,#e8e0f0,#c8b8e0);">🐈‍⬛<button class="acard-fav" onclick="event.stopPropagation();this.textContent='❤️';toast('Salvo nos favoritos!','s')">🤍</button></div>
+          <div class="acard-body"><div class="acard-name">Luna</div><div class="acard-info">Gato · Persa · Fêmea · 2 anos · 4kg</div><div class="acard-tags"><span class="badge bg">Castrada</span><span class="badge bb">Vacinada</span></div><button class="btn btn-rust btn-sm btn-full">❤️ Quero adotar</button><div class="acard-org">🤝 <span>ONG Patinhas Felizes</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAS -->
+  <section class="sec" style="background:var(--white);">
+    <div class="w">
+      <div style="text-align:center;max-width:540px;margin:0 auto 3rem;"><div class="eyebrow">Para quem?</div><h2 class="h2">Todos os perfis</h2></div>
+      <div class="g3">
+        <div class="card" style="border-top:3px solid var(--sage);">
+          <div style="font-size:2rem;margin-bottom:1rem;">👤</div>
+          <h3 class="h3" style="font-size:1.2rem;margin-bottom:.5rem;">Cidadão</h3>
+          <p style="font-size:.875rem;color:var(--ink3);line-height:1.7;margin-bottom:1.2rem;">Moradores de Serra que buscam serviços de castração, vacinação, denúncia ou adoção pelo celular de forma simples e rápida.</p>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="badge bgr">Castração</span><span class="badge bgr">Adoção</span><span class="badge bgr">Resgate</span></div>
+        </div>
+        <div class="card" style="border-top:3px solid var(--rust);">
+          <div style="font-size:2rem;margin-bottom:1rem;">🤝</div>
+          <h3 class="h3" style="font-size:1.2rem;margin-bottom:.5rem;">ONG & Protetor</h3>
+          <p style="font-size:.875rem;color:var(--ink3);line-height:1.7;margin-bottom:1.2rem;">Organizações e protetores independentes que cadastram animais resgatados, gerenciam adoções e acompanham denúncias em tempo real.</p>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="badge bgr">Gestão ONG</span><span class="badge bgr">Denúncias</span><span class="badge bgr">Adoções</span></div>
+        </div>
+        <div class="card" style="border-top:3px solid var(--sky);">
+          <div style="font-size:2rem;margin-bottom:1rem;">🏛️</div>
+          <h3 class="h3" style="font-size:1.2rem;margin-bottom:.5rem;">Administrador</h3>
+          <p style="font-size:.875rem;color:var(--ink3);line-height:1.7;margin-bottom:1.2rem;">Equipe da Prefeitura que organiza pedidos, acompanha resgates, gerencia vagas de castração e gera relatórios do programa.</p>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="badge bgr">Dashboard</span><span class="badge bgr">Relatórios</span><span class="badge bgr">Gestão</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:var(--ink);padding:3.5rem 1.5rem 2rem;">
+    <div class="w" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;flex-wrap:wrap;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;"><div style="width:36px;height:36px;border-radius:8px;background:var(--sage);display:flex;align-items:center;justify-content:center;font-size:16px;">🐾</div><div><div style="font-family:var(--f-display);font-size:16px;font-weight:700;color:#fff;">Programa Arca</div><div style="font-size:10px;color:rgba(255,255,255,.4);letter-spacing:1px;">Serra · Espírito Santo</div></div></div>
+        <p style="font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.75;max-width:280px;">Sistema integrado de bem-estar animal da Prefeitura Municipal da Serra.</p>
+      </div>
+      <div><div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1rem;">Serviços</div><div style="display:flex;flex-direction:column;gap:.6rem;"><span onclick="go('castracao')" style="font-size:.875rem;color:rgba(255,255,255,.55);cursor:pointer;">Castração</span><span onclick="go('adocao')" style="font-size:.875rem;color:rgba(255,255,255,.55);cursor:pointer;">Adoção</span><span onclick="go('resgate')" style="font-size:.875rem;color:rgba(255,255,255,.55);cursor:pointer;">Resgate</span><span onclick="go('agenda')" style="font-size:.875rem;color:rgba(255,255,255,.55);cursor:pointer;">Agenda</span></div></div>
+      <div><div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1rem;">Portal</div><div style="display:flex;flex-direction:column;gap:.6rem;"><span onclick="go('instrutor')" style="font-size:.875rem;color:rgba(255,255,255,.55);cursor:pointer;">Para Instrutores</span><span onclick="go('minha-area')" style="font-size:.875rem;color:rgba(255,255,255,.55);cursor:pointer;">Minha Área</span><span onclick="go('admin')" style="font-size:.875rem;color:rgba(255,255,255,.55);cursor:pointer;">Administração</span></div></div>
+      <div><div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1rem;">Contato</div><div style="display:flex;flex-direction:column;gap:.6rem;"><span style="font-size:.875rem;color:rgba(255,255,255,.55);">📞 0800-272-0119</span><span style="font-size:.875rem;color:rgba(255,255,255,.55);">✉️ arca@serra.es.gov.br</span><span style="font-size:.875rem;color:rgba(255,255,255,.55);">⏰ Seg–Sex 8h–17h</span></div></div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:1.5rem;font-size:12px;color:rgba(255,255,255,.25);text-align:center;">© 2025 Prefeitura Municipal da Serra · Todos os direitos reservados</div>
+  </footer>
+</div>
+
+<!-- ╔══ CASTRAÇÃO ══╗ -->
+<div id="pg-castracao" class="page">
+  <div class="ph sage">
+    <div class="ph-in">
+      <div class="bc"><span onclick="go('home')">Início</span><span class="bc-sep">›</span><span>Castração</span></div>
+      <h1>Castração Gratuita</h1>
+      <p>Programa 100% gratuito para moradores de Serra. Cadastre, escolha o local e o instrutor de sua preferência.</p>
+      <div class="ph-tags"><span class="badge bg">Gratuito</span><span class="badge bg">Cão & Gato</span><span class="badge bg">Todas as idades</span></div>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="w">
+      <!-- STEPS -->
+      <div class="card" style="margin-bottom:2.5rem;">
+        <div style="font-family:var(--f-display);font-size:1.2rem;font-weight:600;margin-bottom:1.5rem;letter-spacing:-.3px;">Fluxo do processo</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><h4>Cadastro</h4><p>Dados do animal e tutor</p></div>
+          <div class="step"><div class="step-n">2</div><h4>Local</h4><p>Unidade mais próxima</p></div>
+          <div class="step"><div class="step-n">3</div><h4>Instrutor</h4><p>Perfil e avaliações</p></div>
+          <div class="step"><div class="step-n">4</div><h4>Fila</h4><p>Notificações automáticas</p></div>
+          <div class="step"><div class="step-n">5</div><h4>Procedimento</h4><p>Compareça na data</p></div>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div>
+          <div class="card">
+            <div class="tbar">
+              <button class="tab on" id="ct0" onclick="swTab('ct',0)">🐾 Animal</button>
+              <button class="tab" id="ct1" onclick="swTab('ct',1)">👤 Tutor</button>
+              <button class="tab" id="ct2" onclick="swTab('ct',2)">📍 Local</button>
+              <button class="tab" id="ct3" onclick="swTab('ct',3)">👨‍⚕️ Instrutor</button>
+            </div>
+            <div class="tp on" id="ctp0">
+              <div class="alrt alrt-info">ℹ️ A partir de 4 meses para machos e 6 meses para fêmeas, mediante avaliação veterinária.</div>
+              <div class="fgrid">
+                <div class="fld"><label>Nome do animal *</label><input placeholder="Ex: Rex"></div>
+                <div class="fld"><label>Espécie *</label><select><option>Cão</option><option>Gato</option></select></div>
+                <div class="fld"><label>Sexo *</label><select><option>Macho</option><option>Fêmea</option></select></div>
+                <div class="fld"><label>Raça</label><input placeholder="SRD / Vira-lata"></div>
+                <div class="fld"><label>Idade aproximada</label><input placeholder="Ex: 2 anos"></div>
+                <div class="fld"><label>Peso (kg)</label><input type="number" placeholder="8"></div>
+                <div class="fld full"><label>Histórico de saúde</label><textarea placeholder="Alergias, doenças anteriores, medicamentos em uso..."></textarea></div>
+                <div class="fld full"><label>Foto do animal (opcional)</label>
+                  <div class="upload-zone" onclick="toast('Upload simulado!','s')">
+                    <div class="upload-zone-icon">📷</div>
+                    <p>Clique para enviar ou arraste uma foto<br><small>JPG, PNG até 5MB</small></p>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:1rem;"><button class="btn btn-sage" onclick="swTab('ct',1)">Próximo: Tutor →</button></div>
+            </div>
+            <div class="tp" id="ctp1">
+              <div class="fgrid">
+                <div class="fld"><label>Nome completo *</label><input placeholder="Seu nome"></div>
+                <div class="fld"><label>CPF *</label><input placeholder="000.000.000-00"></div>
+                <div class="fld"><label>Telefone *</label><input placeholder="(27) 9 9999-9999"></div>
+                <div class="fld"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+                <div class="fld full"><label>Endereço *</label><input placeholder="Rua, número – Serra/ES"></div>
+                <div class="fld"><label>CEP</label><input placeholder="29000-000"></div>
+                <div class="fld"><label>Bairro *</label><select><option>Carapina</option><option>Laranjeiras</option><option>Nova Almeida</option><option>Serra Sede</option><option>Jardim Carapina</option><option>Parque Residencial</option></select></div>
+              </div>
+              <!-- ELEGIBILIDADE -->
+              <div style="margin-top:1.2rem;padding:1rem;background:var(--cream);border-radius:var(--r12);">
+                <div style="font-weight:600;font-size:.875rem;margin-bottom:.8rem;">🔍 Verificação de elegibilidade</div>
+                <div class="elig-item ok"><div class="elig-icon">✓</div><div class="elig-text">Residente de Serra/ES confirmado pelo CEP</div></div>
+                <div class="elig-item ok"><div class="elig-icon">✓</div><div class="elig-text">Nenhum procedimento em andamento para este CPF</div></div>
+                <div class="elig-item warn"><div class="elig-icon">!</div><div class="elig-text">Lembre de trazer o comprovante de residência no dia</div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:1rem;">
+                <button class="btn btn-ghost-ink btn-sm" onclick="swTab('ct',0)">← Voltar</button>
+                <button class="btn btn-sage" onclick="swTab('ct',2)">Próximo: Local →</button>
+              </div>
+            </div>
+            <div class="tp" id="ctp2">
+              <div class="fld" style="margin-bottom:1rem;"><label>Local de atendimento</label>
+                <select id="lsel" onchange="updLocal()">
+                  <option value="12">Centro de Zoonoses – Serra Sede (12 vagas)</option>
+                  <option value="3">UBS Jardim Carapina (3 vagas)</option>
+                  <option value="7">Clínica Parceira – Parque Residencial (7 vagas)</option>
+                  <option value="0">UPA Carapina Grande (sem vagas)</option>
+                </select>
+              </div>
+              <div id="local-msg" class="alrt alrt-ok" style="margin-bottom:1rem;">✅ 12 vagas disponíveis. Tempo estimado de espera: 5 dias.</div>
+              <!-- FILA VISUAL -->
+              <div style="margin-bottom:1rem;">
+                <div style="font-size:.8rem;font-weight:600;color:var(--ink3);margin-bottom:.6rem;">Posição estimada na fila:</div>
+                <div class="queue-pos">
+                  <div class="queue-dot past">1</div>
+                  <div class="queue-dot past">2</div>
+                  <div class="queue-dot past">3</div>
+                  <div class="queue-dot active">4</div>
+                  <div class="queue-dot">5</div>
+                  <div class="queue-dot">6</div>
+                  <div class="queue-dot">…</div>
+                </div>
+                <div style="font-size:.78rem;color:var(--ink4);margin-top:.4rem;">Você seria o 4º na fila. Aguardando confirmação.</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:1rem;">
+                <button class="btn btn-ghost-ink btn-sm" onclick="swTab('ct',1)">← Voltar</button>
+                <button class="btn btn-sage" onclick="swTab('ct',3)">Próximo: Instrutor →</button>
+              </div>
+            </div>
+            <div class="tp" id="ctp3">
+              <div style="font-size:.8rem;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.8rem;">Instrutores disponíveis</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.2rem;">
+                <div class="instr-card sel" onclick="selInst(this,'Dra. Carla Mendes')">
+                  <div class="instr-av" style="background:var(--sage6);color:var(--sage);">CM</div>
+                  <div class="instr-name">Dra. Carla Mendes</div>
+                  <div class="instr-spec">Cirurgia · 8 anos</div>
+                  <div class="stars">★★★★★</div>
+                  <div class="review-count">(47 avaliações)</div>
+                  <div style="margin-top:.5rem;"><span class="badge bg">Disponível</span></div>
+                </div>
+                <div class="instr-card" onclick="selInst(this,'Dr. João Paulo')">
+                  <div class="instr-av" style="background:var(--sky4);color:var(--sky);">JP</div>
+                  <div class="instr-name">Dr. João Paulo</div>
+                  <div class="instr-spec">Clínico · 5 anos</div>
+                  <div class="stars">★★★★☆</div>
+                  <div class="review-count">(31 avaliações)</div>
+                  <div style="margin-top:.5rem;"><span class="badge bg">Disponível</span></div>
+                </div>
+                <div class="instr-card" onclick="selInst(this,'Dra. Fernanda Luz')">
+                  <div class="instr-av" style="background:var(--rust4);color:var(--rust);">FL</div>
+                  <div class="instr-name">Dra. Fernanda Luz</div>
+                  <div class="instr-spec">Cirurgia · 12 anos</div>
+                  <div class="stars">★★★★★</div>
+                  <div class="review-count">(82 avaliações)</div>
+                  <div style="margin-top:.5rem;"><span class="badge ba">Ocupada hoje</span></div>
+                </div>
+              </div>
+              <div id="inst-sel-msg" style="padding:.75rem 1rem;background:var(--sage6);border-radius:var(--r8);font-size:.875rem;color:var(--sage);font-weight:500;margin-bottom:1rem;">✓ Dra. Carla Mendes selecionada</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <button class="btn btn-ghost-ink btn-sm" onclick="swTab('ct',2)">← Voltar</button>
+                <button class="btn btn-rust" onclick="submitCast()">✅ Confirmar Cadastro</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+          <div class="card">
+            <div style="font-family:var(--f-display);font-size:1.15rem;font-weight:600;margin-bottom:1.2rem;letter-spacing:-.3px;">📍 Vagas por local</div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div><div style="display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.4rem;"><span style="font-weight:500;">Centro de Zoonoses</span><span style="color:var(--sage);font-weight:600;">12/30</span></div><div class="pbar"><div class="pfill" style="width:40%;"></div></div><div style="font-size:.75rem;color:var(--ink4);margin-top:3px;">Seg–Sex 7h–12h</div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.4rem;"><span style="font-weight:500;">UBS Jardim Carapina</span><span style="color:var(--amber);font-weight:600;">27/30</span></div><div class="pbar"><div class="pfill warn" style="width:90%;"></div></div><div style="font-size:.75rem;color:var(--ink4);margin-top:3px;">Ter e Qui 8h–11h</div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.4rem;"><span style="font-weight:500;">Clínica Parceira</span><span style="color:var(--sage);font-weight:600;">7/20</span></div><div class="pbar"><div class="pfill" style="width:35%;"></div></div><div style="font-size:.75rem;color:var(--ink4);margin-top:3px;">Seg, Qua, Sex</div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.4rem;"><span style="font-weight:500;">UPA Carapina Grande</span><span style="color:var(--red2);font-weight:600;">Lotado</span></div><div class="pbar"><div class="pfill danger" style="width:100%;"></div></div></div>
+            </div>
+          </div>
+          <div class="card card-sm" style="background:var(--sage6);border-color:var(--sage5);">
+            <div style="font-weight:600;color:var(--sage);font-size:.875rem;margin-bottom:.5rem;">🔔 Notificações automáticas</div>
+            <p style="font-size:.8rem;color:var(--sage2);line-height:1.65;">Você receberá alertas automáticos quando: sua vaga estiver próxima, o agendamento for confirmado, ou em caso de cancelamento ou reagendamento.</p>
+          </div>
+          <div class="card card-sm">
+            <div style="font-weight:600;font-size:.875rem;margin-bottom:.8rem;">❓ Dúvidas</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <details style="padding:9px 12px;background:var(--cream);border-radius:var(--r8);font-size:.875rem;cursor:pointer;"><summary style="font-weight:600;color:var(--ink2);">Animal com doença prévia pode castrar?</summary><p style="font-size:.8rem;color:var(--ink3);margin-top:7px;line-height:1.6;">Depende da condição. O veterinário avaliará no dia. Informe o histórico no cadastro.</p></details>
+              <details style="padding:9px 12px;background:var(--cream);border-radius:var(--r8);font-size:.875rem;cursor:pointer;"><summary style="font-weight:600;color:var(--ink2);">O que acontece se faltar à consulta?</summary><p style="font-size:.8rem;color:var(--ink3);margin-top:7px;line-height:1.6;">Você será recolocado ao final da fila. Cancele com 24h de antecedência para manter sua posição.</p></details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ╔══ ADOÇÃO ══╗ -->
+<div id="pg-adocao" class="page">
+  <div class="ph rust">
+    <div class="ph-in">
+      <div class="bc"><span onclick="go('home')">Início</span><span class="bc-sep">›</span><span>Adoção</span></div>
+      <h1>Adoção Responsável</h1>
+      <p>Encontre o companheiro ideal. Perfis completos com histórico de saúde, vacinação e personalidade.</p>
+      <div class="ph-tags"><span class="badge bo">32 animais disponíveis</span><span class="badge bo">Verificados</span></div>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="w">
+      <div class="fbar">
+        <select><option>Todos</option><option>Cão</option><option>Gato</option></select>
+        <select><option>Qualquer sexo</option><option>Macho</option><option>Fêmea</option></select>
+        <select><option>Qualquer porte</option><option>Pequeno</option><option>Médio</option><option>Grande</option></select>
+        <select><option>Qualquer origem</option><option>ONG</option><option>Programa Arca</option><option>Protetor</option></select>
+        <select><option>Qualquer bairro</option><option>Carapina</option><option>Laranjeiras</option></select>
+        <div class="fbar-results">32 resultados</div>
+      </div>
+      <div class="gauto" style="margin-bottom:3rem;">
+        <div class="acard" onclick="openAnimal('Bolinha','dog','Cão · SRD · Macho · 3 anos','14kg · Porte médio','Castrado, vacinado e vermifugado. Adora brincar e se dá bem com crianças e outros cães.','ONG Patinhas Felizes')"><div class="acard-img dog">🐕<button class="acard-fav" onclick="event.stopPropagation();this.textContent='❤️';toast('Favorito!','s')">🤍</button></div><div class="acard-body"><div class="acard-name">Bolinha</div><div class="acard-info">Cão · SRD · Macho · 3 anos · 14kg</div><div class="acard-tags"><span class="badge bg">Castrado</span><span class="badge bb">Vacinado</span><span class="badge bg">Vermifugado</span></div><button class="btn btn-rust btn-sm btn-full">❤️ Quero adotar</button><div class="acard-org">🤝 <span>ONG Patinhas Felizes</span></div></div></div>
+        <div class="acard" onclick="openAnimal('Mia','cat','Gato · Siamês · Fêmea · 1 ano','3,5kg · Porte pequeno','Gatinha dócil, castrada e vacinada. Ideal para apartamento. Muito carinhosa.','Protetora Ana Lima')"><div class="acard-img cat">🐈<button class="acard-fav" onclick="event.stopPropagation();this.textContent='❤️';toast('Favorito!','s')">🤍</button></div><div class="acard-body"><div class="acard-name">Mia</div><div class="acard-info">Gato · Siamês · Fêmea · 1 ano · 3,5kg</div><div class="acard-tags"><span class="badge bg">Castrada</span><span class="badge bb">Vacinada</span></div><button class="btn btn-rust btn-sm btn-full">❤️ Quero adotar</button><div class="acard-org">🛡️ <span>Protetora Ana Lima</span></div></div></div>
+        <div class="acard"><div class="acard-img dog">🐕‍🦺<button class="acard-fav" onclick="event.stopPropagation()">🤍</button></div><div class="acard-body"><div class="acard-name">Thor</div><div class="acard-info">Cão · Labrador · Macho · 5 anos · 32kg</div><div class="acard-tags"><span class="badge bg">Castrado</span><span class="badge ba">Em avaliação</span></div><button class="btn btn-sm btn-full" style="background:var(--cream2);color:var(--ink3);" disabled>Processo em andamento</button><div class="acard-org">🏛️ <span>Programa Arca</span></div></div></div>
+        <div class="acard" onclick="openAnimal('Luna','cat','Gato · Persa · Fêmea · 2 anos','4kg · Porte pequeno','Gata calma e independente. Perfeita para lares tranquilos. Vacinada e vermifugada.','ONG Patinhas Felizes')"><div class="acard-img cat" style="background:linear-gradient(135deg,#e8e0f0,#c8b8e0);">🐈‍⬛<button class="acard-fav" onclick="event.stopPropagation();this.textContent='❤️';toast('Favorito!','s')">🤍</button></div><div class="acard-body"><div class="acard-name">Luna</div><div class="acard-info">Gato · Persa · Fêmea · 2 anos · 4kg</div><div class="acard-tags"><span class="badge bg">Castrada</span><span class="badge bb">Vacinada</span></div><button class="btn btn-rust btn-sm btn-full">❤️ Quero adotar</button><div class="acard-org">🤝 <span>ONG Patinhas Felizes</span></div></div></div>
+        <div class="acard" onclick="openAnimal('Pretinho','dog','Cão · SRD · Macho · 6 meses','4kg · Filhote','Filhote brincalhão e curioso. Muito enérgico, ideal para famílias com crianças.','Programa Arca')"><div class="acard-img dog" style="background:linear-gradient(135deg,#e0dce8,#c4b8d8);">🐶<button class="acard-fav" onclick="event.stopPropagation();this.textContent='❤️';toast('Favorito!','s')">🤍</button></div><div class="acard-body"><div class="acard-name">Pretinho</div><div class="acard-info">Cão · SRD · Macho · 6 meses · 4kg</div><div class="acard-tags"><span class="badge bb">Vacinado</span><span class="badge bo">Filhote</span></div><button class="btn btn-rust btn-sm btn-full">❤️ Quero adotar</button><div class="acard-org">🏛️ <span>Programa Arca</span></div></div></div>
+        <div class="acard" onclick="openAnimal('Bela','cat','Gato · SRD · Fêmea · 4 anos','5kg · Porte médio','Gata independente e tranquila. Ótima para quem trabalha fora. Adaptável.','Protetora Ana Lima')"><div class="acard-img cat">🐱<button class="acard-fav" onclick="event.stopPropagation();this.textContent='❤️';toast('Favorito!','s')">🤍</button></div><div class="acard-body"><div class="acard-name">Bela</div><div class="acard-info">Gato · SRD · Fêmea · 4 anos · 5kg</div><div class="acard-tags"><span class="badge bg">Castrada</span><span class="badge bb">Vacinada</span></div><button class="btn btn-rust btn-sm btn-full">❤️ Quero adotar</button><div class="acard-org">🛡️ <span>Protetora Ana Lima</span></div></div></div>
+      </div>
+      <!-- ONG PANEL -->
+      <div style="background:var(--cream2);border-radius:var(--r16);padding:2rem;margin-top:1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+          <div><div class="eyebrow">Para ONGs e Protetores</div><h3 class="h3">Cadastre animais para adoção</h3></div>
+          <button class="btn btn-sage" onclick="openONG()">+ Cadastrar Animal</button>
+        </div>
+        <div class="g3">
+          <div class="card card-sm"><div style="font-family:var(--f-display);font-size:1.8rem;font-weight:700;color:var(--rust);">14</div><div style="font-weight:600;font-size:.875rem;margin:.2rem 0;">Animais cadastrados</div><div style="font-size:.78rem;color:var(--ink4);">ONG Patinhas Felizes</div></div>
+          <div class="card card-sm"><div style="font-family:var(--f-display);font-size:1.8rem;font-weight:700;color:var(--sage);">8</div><div style="font-weight:600;font-size:.875rem;margin:.2rem 0;">Adoções este mês</div><div style="font-size:.78rem;color:var(--ink4);">Total aprovadas</div></div>
+          <div class="card card-sm"><div style="font-family:var(--f-display);font-size:1.8rem;font-weight:700;color:var(--sky);">3</div><div style="font-weight:600;font-size:.875rem;margin:.2rem 0;">Em análise</div><div style="font-size:.78rem;color:var(--ink4);">Aguardando validação</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ╔══ RESGATE ══╗ -->
+<div id="pg-resgate" class="page">
+  <div class="ph sky">
+    <div class="ph-in">
+      <div class="bc"><span onclick="go('home')">Início</span><span class="bc-sep">›</span><span>Resgate</span></div>
+      <h1>Resgate e Denúncia</h1>
+      <p>Sistema de triagem automática por urgência. Casos de risco de vida têm prioridade máxima e despacho imediato.</p>
+      <div class="ph-tags"><span class="badge bb">Priorização automática</span><span class="badge bb">Anônimo se preferir</span></div>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="w">
+      <div class="alrt alrt-warn" style="max-width:680px;margin-bottom:2rem;">⚠️ Risco de vida imediato? Ligue <strong>0800-272-0119</strong> ou Polícia Ambiental: <strong>190</strong></div>
+      <div class="g2">
+        <div>
+          <div class="card">
+            <div style="font-family:var(--f-display);font-size:1.2rem;font-weight:600;margin-bottom:1.4rem;letter-spacing:-.3px;">🚨 Registrar Ocorrência</div>
+            <div class="fgrid">
+              <div class="fld full"><label>Tipo de ocorrência *</label>
+                <select id="tipo-occ" onchange="updPriority()">
+                  <option value="ferido">Animal Ferido / Doente</option>
+                  <option value="maus">Maus-tratos</option>
+                  <option value="abandono">Abandono</option>
+                  <option value="preso">Animal Preso / Em perigo</option>
+                  <option value="acidente">Acidente</option>
+                </select>
+              </div>
+              <div id="priority-badge" class="fld full">
+                <div class="alrt alrt-warn">🔴 <strong>Alta prioridade</strong> — Caso será despachado em até 2 horas.</div>
+              </div>
+              <div class="fld full"><label>Localização do animal *</label><input id="loc-input" placeholder="Endereço ou ponto de referência – Serra/ES"></div>
+              <div class="fld"><label>Bairro</label><select><option>Carapina</option><option>Laranjeiras</option><option>Nova Almeida</option><option>Serra Sede</option></select></div>
+              <div class="fld"><label>Horário da ocorrência</label><input type="time"></div>
+              <div class="fld full"><label>Descrição detalhada *</label><textarea placeholder="Condição do animal, sinais de ferimento, comportamento, número de animais..."></textarea></div>
+              <div class="fld full"><label>Evidência fotográfica</label>
+                <div class="upload-zone" onclick="toast('Upload de foto simulado!','s')">
+                  <div class="upload-zone-icon">📸</div>
+                  <p>Adicione uma foto para ajudar a equipe de resgate<br><small>Opcional · JPG, PNG, MP4</small></p>
+                </div>
+              </div>
+              <div class="fld full"><label>Seu contato (para retorno)</label><input type="tel" placeholder="(27) 9 9999-9999 – pode ser anônimo"></div>
+            </div>
+            <div style="margin-top:1.3rem;"><button class="btn btn-sky btn-full btn-lg" onclick="submitResgate()">🚨 Registrar Ocorrência</button></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+          <div style="background:var(--sky4);border:1px solid var(--sky3);border-radius:var(--r16);height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+            <div style="font-size:2.5rem;">🗺️</div>
+            <div style="font-weight:700;color:var(--sky);font-size:.95rem;">Mapa de Ocorrências</div>
+            <p style="font-size:.78rem;color:var(--sky2);text-align:center;max-width:230px;line-height:1.55;">Resgates em andamento e equipes em campo em tempo real.</p>
+            <button class="btn btn-sky btn-sm" onclick="toast('Mapa integrado ao GIS Municipal em breve!','i')">Ver mapa ao vivo</button>
+          </div>
+          <!-- OCORRÊNCIAS RECENTES -->
+          <div class="card">
+            <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;margin-bottom:1rem;letter-spacing:-.3px;">Ocorrências recentes</div>
+            <div class="twrap">
+              <table>
+                <thead><tr><th>ID</th><th>Tipo</th><th>Bairro</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><b>#3401</b></td><td>Ferido</td><td>Carapina</td><td><span class="badge br"><span class="badge-dot" style="background:var(--red2);"></span>Urgente</span></td></tr>
+                  <tr><td><b>#3398</b></td><td>Abandono</td><td>Laranjeiras</td><td><span class="badge ba">Triagem</span></td></tr>
+                  <tr><td><b>#3390</b></td><td>Maus-tratos</td><td>Nova Almeida</td><td><span class="badge bg">Atendido</span></td></tr>
+                  <tr><td><b>#3385</b></td><td>Preso</td><td>Serra Sede</td><td><span class="badge bg">Atendido</span></td></tr>
+                  <tr><td><b>#3372</b></td><td>Doente</td><td>Parque Res.</td><td><span class="badge bb">Enc.</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card card-sm">
+            <div style="font-weight:700;font-size:.875rem;margin-bottom:.7rem;">📞 Emergências</div>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:.875rem;">
+              <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink3);">Centro de Zoonoses</span><b>0800-272-0119</b></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink3);">SEMA Serra</span><b>(27) 3291-2600</b></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink3);">Polícia Ambiental</span><b>190</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ╔══ AGENDA ══╗ -->
+<div id="pg-agenda" class="page">
+  <div class="ph amber">
+    <div class="ph-in">
+      <div class="bc"><span onclick="go('home')">Início</span><span class="bc-sep">›</span><span>Agenda</span></div>
+      <h1>Agenda Educativa</h1>
+      <p>Eventos, palestras e feiras de adoção. Confirme sua presença e receba lembretes automáticos.</p>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="w g2">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div class="card" style="border-left:4px solid var(--sage);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:.72rem;font-weight:700;color:var(--sage);letter-spacing:.8px;text-transform:uppercase;margin-bottom:.2rem;">25 Abr · 09h–11h</div>
+              <div style="font-family:var(--f-display);font-size:1.25rem;font-weight:600;letter-spacing:-.3px;margin-bottom:.4rem;">Palestra: Guarda Responsável</div>
+              <p style="font-size:.875rem;color:var(--ink3);line-height:1.65;margin-bottom:.7rem;">Cuidados básicos, vacinação e bem-estar animal. Indicado para tutores e famílias com crianças.</p>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="badge bg">📍 CMEI Carapina</span><span class="badge bb">12 vagas</span><span class="badge bgr">Gratuito</span></div>
+            </div>
+            <button class="btn btn-sage btn-sm" style="flex-shrink:0;" onclick="confirmEv('Palestra: Guarda Responsável')">Confirmar</button>
+          </div>
+        </div>
+        <div class="card" style="border-left:4px solid var(--amber2);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:.72rem;font-weight:700;color:var(--amber);letter-spacing:.8px;text-transform:uppercase;margin-bottom:.2rem;">02 Mai · 14h–17h</div>
+              <div style="font-family:var(--f-display);font-size:1.25rem;font-weight:600;letter-spacing:-.3px;margin-bottom:.4rem;">Workshop: Castração Consciente</div>
+              <p style="font-size:.875rem;color:var(--ink3);line-height:1.65;margin-bottom:.7rem;">Importância, processo e cuidados pós-operatórios. Como acessar o programa gratuitamente.</p>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="badge ba">📍 Centro de Zoonoses</span><span class="badge br">3 vagas!</span><span class="badge bgr">Gratuito</span></div>
+            </div>
+            <button class="btn btn-sage btn-sm" style="flex-shrink:0;" onclick="confirmEv('Workshop: Castração Consciente')">Confirmar</button>
+          </div>
+        </div>
+        <div class="card" style="border-left:4px solid var(--rust);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:.72rem;font-weight:700;color:var(--rust);letter-spacing:.8px;text-transform:uppercase;margin-bottom:.2rem;">10 Mai · 08h–14h · Evento especial</div>
+              <div style="font-family:var(--f-display);font-size:1.25rem;font-weight:600;letter-spacing:-.3px;margin-bottom:.4rem;">🎉 Feira de Adoção Arca 2025</div>
+              <p style="font-size:.875rem;color:var(--ink3);line-height:1.65;margin-bottom:.7rem;">Evento aberto ao público. Animais para adoção, atendimento veterinário gratuito e atividades para toda a família.</p>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="badge bo">📍 Praça de Laranjeiras</span><span class="badge bg">Aberto ao público</span></div>
+            </div>
+            <button class="btn btn-rust btn-sm" style="flex-shrink:0;" onclick="confirmEv('Feira de Adoção Arca 2025')">Participar</button>
+          </div>
+        </div>
+        <div class="card" style="border-left:4px solid var(--cream3);opacity:.75;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:.72rem;font-weight:700;color:var(--ink4);letter-spacing:.8px;text-transform:uppercase;margin-bottom:.2rem;">18 Mai · 08h–12h</div>
+              <div style="font-family:var(--f-display);font-size:1.25rem;font-weight:600;letter-spacing:-.3px;margin-bottom:.4rem;">Curso: Primeiros Socorros para Pets</div>
+              <p style="font-size:.875rem;color:var(--ink3);line-height:1.65;margin-bottom:.7rem;">Técnicas básicas de atendimento emergencial. Certificado ao final.</p>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="badge bgr">📍 UBS Jardim Carapina</span><span class="badge br">Lotado</span></div>
+            </div>
+            <button class="btn btn-ghost-ink btn-sm" style="flex-shrink:0;" onclick="toast('Você entrou na lista de espera!','s')">Lista de espera</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.5rem;">
+        <div class="card">
+          <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;margin-bottom:1rem;letter-spacing:-.3px;">📬 Minhas confirmações</div>
+          <div id="ev-list" style="display:flex;flex-direction:column;gap:9px;">
+            <div style="padding:10px 12px;background:var(--cream);border-radius:var(--r8);font-size:.8rem;color:var(--ink4);text-align:center;" id="ev-empty">Nenhuma confirmação ainda.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;margin-bottom:.8rem;letter-spacing:-.3px;">🔔 Receber lembretes</div>
+          <p style="font-size:.875rem;color:var(--ink3);line-height:1.65;margin-bottom:.9rem;">Receba lembretes 24h antes dos eventos que confirmou presença.</p>
+          <div class="fld" style="margin-bottom:.8rem;"><label>E-mail ou telefone</label><input placeholder="seu@email.com ou (27) 9 9999-9999"></div>
+          <button class="btn btn-sage btn-sm btn-full" onclick="toast('Notificações ativadas!','s')">Ativar lembretes</button>
+        </div>
+        <div class="card card-sm" style="background:var(--sage6);border-color:var(--sage5);">
+          <div style="font-weight:700;font-size:.875rem;color:var(--sage);margin-bottom:.4rem;">💡 Importante</div>
+          <p style="font-size:.8rem;color:var(--sage2);line-height:1.65;">Se não puder ir, cancele com 24h de antecedência para liberar a vaga. Ausências sem aviso geram restrições futuras.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ╔══ INSTRUTORES ══╗ -->
+<div id="pg-instrutor" class="page">
+  <div class="ph sage" style="background:linear-gradient(140deg,#1A2E22,#2D5A3D);">
+    <div class="ph-in">
+      <div class="bc"><span onclick="go('home')">Início</span><span class="bc-sep">›</span><span>Instrutores</span></div>
+      <h1>Portal do Instrutor</h1>
+      <p>Cadastre-se como instrutor, veja os locais disponíveis, aceite solicitações e acompanhe suas avaliações.</p>
+      <div class="ph-tags"><span class="badge bg">48 instrutores ativos</span><span class="badge bg">Agenda flexível</span></div>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="w">
+      <div class="tbar">
+        <button class="tab on" id="it0" onclick="swTab('it',0)">🔍 Instrutores</button>
+        <button class="tab" id="it1" onclick="swTab('it',1)">📋 Cadastrar-me</button>
+        <button class="tab" id="it2" onclick="swTab('it',2)">📅 Locais disponíveis</button>
+      </div>
+      <div class="tp on" id="itp0">
+        <div class="gauto-sm">
+          <div class="card" style="cursor:pointer;text-align:center;" onclick="toast('Perfil completo em breve!','i')">
+            <div class="instr-av" style="width:70px;height:70px;background:var(--sage6);color:var(--sage);font-size:22px;margin:0 auto 1rem;">CM</div>
+            <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;margin-bottom:.2rem;">Dra. Carla Mendes</div>
+            <div style="font-size:.8rem;color:var(--ink3);margin-bottom:.5rem;">Cirurgia · 8 anos exp.</div>
+            <div class="stars">★★★★★</div>
+            <div class="review-count" style="margin-bottom:.8rem;">(47 avaliações)</div>
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;"><span class="badge bg">Disponível</span><span class="badge bgr">Serra Sede</span></div>
+            <button class="btn btn-ghost-sage btn-sm btn-full" style="margin-top:.8rem;" onclick="event.stopPropagation();openRating('Dra. Carla Mendes')">Avaliar</button>
+          </div>
+          <div class="card" style="cursor:pointer;text-align:center;" onclick="toast('Perfil completo em breve!','i')">
+            <div class="instr-av" style="width:70px;height:70px;background:var(--sky4);color:var(--sky);font-size:22px;margin:0 auto 1rem;">JP</div>
+            <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;margin-bottom:.2rem;">Dr. João Paulo</div>
+            <div style="font-size:.8rem;color:var(--ink3);margin-bottom:.5rem;">Clínico · 5 anos exp.</div>
+            <div class="stars">★★★★☆</div>
+            <div class="review-count" style="margin-bottom:.8rem;">(31 avaliações)</div>
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;"><span class="badge bg">Disponível</span><span class="badge bgr">Carapina</span></div>
+            <button class="btn btn-ghost-sage btn-sm btn-full" style="margin-top:.8rem;" onclick="event.stopPropagation();openRating('Dr. João Paulo')">Avaliar</button>
+          </div>
+          <div class="card" style="cursor:pointer;text-align:center;" onclick="toast('Perfil completo em breve!','i')">
+            <div class="instr-av" style="width:70px;height:70px;background:var(--rust4);color:var(--rust);font-size:22px;margin:0 auto 1rem;">FL</div>
+            <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;margin-bottom:.2rem;">Dra. Fernanda Luz</div>
+            <div style="font-size:.8rem;color:var(--ink3);margin-bottom:.5rem;">Cirurgia · 12 anos exp.</div>
+            <div class="stars">★★★★★</div>
+            <div class="review-count" style="margin-bottom:.8rem;">(82 avaliações)</div>
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;"><span class="badge ba">Ocupada hoje</span><span class="badge bgr">Laranjeiras</span></div>
+            <button class="btn btn-ghost-sage btn-sm btn-full" style="margin-top:.8rem;" onclick="event.stopPropagation();openRating('Dra. Fernanda Luz')">Avaliar</button>
+          </div>
+          <div class="card" style="cursor:pointer;text-align:center;" onclick="toast('Perfil completo em breve!','i')">
+            <div class="instr-av" style="width:70px;height:70px;background:var(--amber4);color:var(--amber);font-size:22px;margin:0 auto 1rem;">RS</div>
+            <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;margin-bottom:.2rem;">Dr. Rafael Santos</div>
+            <div style="font-size:.8rem;color:var(--ink3);margin-bottom:.5rem;">Clínico · 3 anos exp.</div>
+            <div class="stars">★★★★☆</div>
+            <div class="review-count" style="margin-bottom:.8rem;">(18 avaliações)</div>
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;"><span class="badge bg">Disponível</span><span class="badge bgr">Nova Almeida</span></div>
+            <button class="btn btn-ghost-sage btn-sm btn-full" style="margin-top:.8rem;" onclick="event.stopPropagation();openRating('Dr. Rafael Santos')">Avaliar</button>
+          </div>
+        </div>
+      </div>
+      <div class="tp" id="itp1">
+        <div class="g2">
+          <div class="card">
+            <div style="font-family:var(--f-display);font-size:1.15rem;font-weight:600;margin-bottom:1.2rem;letter-spacing:-.3px;">Cadastrar-me como instrutor</div>
+            <div class="alrt alrt-info" style="margin-bottom:1.2rem;">ℹ️ O cadastro passará por validação do CRM-ES antes de ser ativado. Prazo: até 5 dias úteis.</div>
+            <div class="fgrid">
+              <div class="fld"><label>Nome completo *</label><input placeholder="Dr. / Dra."></div>
+              <div class="fld"><label>Registro CRM-ES *</label><input placeholder="CRMV-ES 00000"></div>
+              <div class="fld"><label>Especialidade *</label><select><option>Cirurgia</option><option>Clínico Geral</option><option>Anestesia</option></select></div>
+              <div class="fld"><label>Anos de experiência</label><input type="number" placeholder="5"></div>
+              <div class="fld"><label>Telefone *</label><input placeholder="(27) 9 9999-9999"></div>
+              <div class="fld"><label>E-mail *</label><input type="email"></div>
+              <div class="fld full"><label>Bairros de atuação preferencial</label><input placeholder="Ex: Carapina, Serra Sede, Laranjeiras"></div>
+              <div class="fld full"><label>Diploma / Certificado (PDF)</label><div class="upload-zone" onclick="toast('Documento enviado!','s')"><div class="upload-zone-icon">📄</div><p>Envie seu diploma ou certificado de especialização<br><small>PDF · máx. 10MB</small></p></div></div>
+            </div>
+            <div style="margin-top:1.2rem;"><button class="btn btn-sage btn-full" onclick="toast('Cadastro enviado! Aguarde validação do CRM-ES.','s')">Enviar cadastro</button></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1.5rem;">
+            <div class="card">
+              <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;margin-bottom:1rem;letter-spacing:-.3px;">📋 Solicitações recebidas</div>
+              <div class="twrap">
+                <table>
+                  <thead><tr><th>Animal</th><th>Tutor</th><th>Local</th><th>Ação</th></tr></thead>
+                  <tbody>
+                    <tr><td>Rex · Cão</td><td>Ana Silva</td><td>Zoonoses</td><td><button class="btn btn-sage btn-sm" onclick="toast('Solicitação aceita!','s')">Aceitar</button></td></tr>
+                    <tr><td>Mel · Gata</td><td>Carlos M.</td><td>UBS Carap.</td><td><button class="btn btn-sage btn-sm" onclick="toast('Solicitação aceita!','s')">Aceitar</button></td></tr>
+                    <tr><td>Bob · Cão</td><td>Fernanda</td><td>Clínica</td><td><button class="btn btn-sage btn-sm" onclick="toast('Solicitação aceita!','s')">Aceitar</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card card-sm" style="background:var(--sage6);border-color:var(--sage5);">
+              <div style="font-weight:700;font-size:.875rem;color:var(--sage);margin-bottom:.5rem;">💡 Como funciona</div>
+              <p style="font-size:.8rem;color:var(--sage2);line-height:1.65;">Após aprovação, você aparecerá na listagem de instrutores, poderá definir os locais que aceita trabalhar e receber solicitações dos tutores.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tp" id="itp2">
+        <div class="g3">
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.8rem;"><div><div style="font-weight:700;font-size:.9rem;">Centro de Zoonoses</div><div style="font-size:.78rem;color:var(--ink4);margin-top:2px;">Serra Sede</div></div><span class="badge bg">12 vagas</span></div><div style="font-size:.8rem;color:var(--ink3);margin-bottom:.8rem;">Seg–Sex 7h–12h<br>Rua Principal, 200</div><button class="btn btn-sage btn-sm btn-full" onclick="toast('Candidatura enviada!','s')">Quero trabalhar aqui</button></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.8rem;"><div><div style="font-weight:700;font-size:.9rem;">UBS Jardim Carapina</div><div style="font-size:.78rem;color:var(--ink4);margin-top:2px;">Jardim Carapina</div></div><span class="badge ba">3 vagas</span></div><div style="font-size:.8rem;color:var(--ink3);margin-bottom:.8rem;">Ter e Qui 8h–11h<br>Av. Vitória, 540</div><button class="btn btn-sage btn-sm btn-full" onclick="toast('Candidatura enviada!','s')">Quero trabalhar aqui</button></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.8rem;"><div><div style="font-weight:700;font-size:.9rem;">Clínica Parceira</div><div style="font-size:.78rem;color:var(--ink4);margin-top:2px;">Parque Residencial</div></div><span class="badge bg">7 vagas</span></div><div style="font-size:.8rem;color:var(--ink3);margin-bottom:.8rem;">Seg, Qua, Sex<br>Rua das Flores, 89</div><button class="btn btn-sage btn-sm btn-full" onclick="toast('Candidatura enviada!','s')">Quero trabalhar aqui</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ╔══ MINHA ÁREA ══╗ -->
+<div id="pg-minha-area" class="page">
+
+  <!-- HEADER PERFIL -->
+  <div style="background:linear-gradient(140deg,#1A1230,#2E1A50,#4A2A80);padding:5.5rem 1.5rem 0;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;opacity:.05;background-image:radial-gradient(circle at 80% 20%,#fff,transparent 55%);"></div>
+    <div style="position:absolute;inset:0;opacity:.03;background-image:radial-gradient(circle,#fff 1px,transparent 1px);background-size:28px 28px;"></div>
+    <div class="w" style="position:relative;z-index:1;">
+      <div class="bc" style="margin-bottom:1.5rem;"><span onclick="go('home')">Início</span><span class="bc-sep">›</span><span>Minha Área</span></div>
+
+      <!-- PERFIL STRIP -->
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;padding-bottom:2rem;">
+        <div style="display:flex;align-items:center;gap:1.2rem;">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--sage3),var(--sage));display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:28px;font-weight:700;color:#fff;border:3px solid rgba(255,255,255,.2);flex-shrink:0;">MJ</div>
+          <div>
+            <div style="font-family:var(--f-display);font-size:1.6rem;font-weight:600;color:#fff;letter-spacing:-.5px;line-height:1;">Maria João</div>
+            <div style="font-size:.82rem;color:rgba(255,255,255,.5);margin-top:.3rem;">CPF 123.456.789-00 · Carapina, Serra/ES</div>
+            <div style="display:flex;gap:8px;margin-top:.6rem;flex-wrap:wrap;">
+              <span style="background:rgba(141,201,161,.15);border:1px solid rgba(141,201,161,.25);color:var(--sage4);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;">2 animais cadastrados</span>
+              <span style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.65);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;">Membro desde Jan/2025</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-ghost-w btn-sm" onclick="maView('notif')">🔔 Notificações <span style="background:var(--rust);color:#fff;border-radius:20px;padding:1px 7px;font-size:10px;margin-left:2px;">3</span></button>
+          <button class="btn btn-ghost-w btn-sm" onclick="maView('config')">⚙️ Configurações</button>
+          <button class="btn btn-cream btn-sm" onclick="go('castracao')">+ Nova Solicitação</button>
+        </div>
+      </div>
+
+      <!-- SUB-NAV -->
+      <div style="display:flex;gap:0;overflow-x:auto;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.1);">
+        <button class="ma-tab on" id="mat-resumo" onclick="maView('resumo')">Resumo</button>
+        <button class="ma-tab" id="mat-solicit" onclick="maView('solicit')">Solicitações <span class="ma-pill">3</span></button>
+        <button class="ma-tab" id="mat-animais" onclick="maView('animais')">Meus Animais <span class="ma-pill">2</span></button>
+        <button class="ma-tab" id="mat-docs" onclick="maView('docs')">Documentos <span class="ma-pill warn">1</span></button>
+        <button class="ma-tab" id="mat-notif" onclick="maView('notif')">Notificações <span class="ma-pill">3</span></button>
+        <button class="ma-tab" id="mat-hist" onclick="maView('hist')">Histórico</button>
+        <button class="ma-tab" id="mat-config" onclick="maView('config')">Configurações</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .ma-tab{background:none;border:none;padding:13px 18px;font-family:var(--f-body);font-size:13.5px;font-weight:500;color:rgba(255,255,255,.5);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .2s;}
+    .ma-tab:hover{color:rgba(255,255,255,.85);}
+    .ma-tab.on{color:#fff;border-bottom-color:#fff;}
+    .ma-pill{display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.15);color:rgba(255,255,255,.8);border-radius:20px;padding:1px 7px;font-size:10.5px;font-weight:700;margin-left:5px;}
+    .ma-pill.warn{background:var(--rust);color:#fff;}
+    .ma-view{display:none;}
+    .ma-view.on{display:block;}
+    /* stat mini cards */
+    .mstat{background:var(--white);border-radius:var(--r12);border:1px solid var(--cream3);padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1rem;}
+    .mstat-icon{width:44px;height:44px;border-radius:var(--r8);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+    .mstat-n{font-family:var(--f-display);font-size:1.8rem;font-weight:700;line-height:1;}
+    .mstat-l{font-size:.78rem;color:var(--ink4);margin-top:2px;}
+    /* notif items */
+    .notif-item{display:flex;gap:1rem;padding:1rem;border-radius:var(--r12);border:1px solid var(--cream3);background:var(--white);cursor:pointer;transition:all .2s;}
+    .notif-item:hover{border-color:var(--cream2);box-shadow:var(--shadow-sm);}
+    .notif-item.unread{background:#F9F7FF;border-color:#D8D0F0;}
+    .notif-dot{width:10px;height:10px;border-radius:50%;background:#6A50C0;flex-shrink:0;margin-top:5px;}
+    .notif-dot.read{background:var(--cream3);}
+    /* animal cards (minha area) */
+    .ma-acard{background:var(--white);border-radius:var(--r16);border:1px solid var(--cream3);overflow:hidden;transition:all .22s;}
+    .ma-acard:hover{box-shadow:var(--shadow);border-color:var(--cream2);}
+    .ma-acard-head{padding:1.2rem;border-bottom:1px solid var(--cream);}
+    .ma-acard-body{padding:1.2rem;}
+    /* config toggle */
+    .toggle{width:40px;height:22px;border-radius:11px;background:var(--cream3);position:relative;cursor:pointer;transition:background .25s;flex-shrink:0;}
+    .toggle.on{background:var(--sage3);}
+    .toggle::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .25s;}
+    .toggle.on::after{left:21px;}
+    /* history timeline item */
+    .hist-item{display:flex;gap:1rem;padding-bottom:1.4rem;position:relative;}
+    .hist-item:not(:last-child)::before{content:'';position:absolute;left:17px;top:36px;bottom:0;width:1px;background:var(--cream3);}
+    .hist-badge{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;z-index:1;}
+  </style>
+
+  <section style="padding:2.5rem 1.5rem 4rem;">
+    <div class="w">
+
+      <!-- ── RESUMO ── -->
+      <div id="ma-resumo" class="ma-view on">
+        <!-- ALERTAS ATIVOS -->
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:2rem;">
+          <div class="alrt alrt-warn">⏰ <b>Vacinação de Mia agendada para 28/04 às 09h</b> — em 10 dias. Lembre-se do jejum de 8h.</div>
+          <div class="alrt" style="background:#F0EBFF;border-left:3px solid #6A50C0;color:#3D2080;">📄 Falta 1 documento para concluir a adoção do Bolinha — <b style="cursor:pointer;text-decoration:underline;" onclick="maView('docs')">enviar agora</b></div>
+        </div>
+
+        <!-- STATS RÁPIDOS -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:2.5rem;">
+          <div class="mstat"><div class="mstat-icon" style="background:var(--sage6);">✂️</div><div><div class="mstat-n" style="color:var(--sage);">1</div><div class="mstat-l">Castração em andamento</div></div></div>
+          <div class="mstat"><div class="mstat-icon" style="background:var(--amber4);">🏠</div><div><div class="mstat-n" style="color:var(--amber);">1</div><div class="mstat-l">Adoção em análise</div></div></div>
+          <div class="mstat"><div class="mstat-icon" style="background:var(--sky4);">💉</div><div><div class="mstat-n" style="color:var(--sky);">1</div><div class="mstat-l">Vacinação agendada</div></div></div>
+          <div class="mstat"><div class="mstat-icon" style="background:var(--rust4);">📄</div><div><div class="mstat-n" style="color:var(--rust);">1</div><div class="mstat-l">Documento pendente</div></div></div>
+        </div>
+
+        <!-- MAIN 2 COL -->
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:1.4rem;">
+            <!-- PRÓXIMA AÇÃO -->
+            <div style="background:linear-gradient(135deg,var(--sage),var(--sage2));border-radius:var(--r16);padding:1.75rem;color:#fff;position:relative;overflow:hidden;">
+              <div style="position:absolute;right:-20px;bottom:-20px;font-size:7rem;opacity:.12;">📅</div>
+              <div style="font-size:.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:.65;margin-bottom:.4rem;">Próximo compromisso</div>
+              <div style="font-family:var(--f-display);font-size:1.5rem;font-weight:600;margin-bottom:.3rem;letter-spacing:-.3px;">Vacinação – Mia</div>
+              <div style="font-size:.9rem;opacity:.8;margin-bottom:1.2rem;">28/04/2025 às 09h00 · UBS Jardim Carapina</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-cream btn-sm" onclick="toast('Lembrete adicionado à agenda!','s')">+ Adicionar à agenda</button>
+                <button class="btn btn-ghost-w btn-sm" onclick="toast('Como chegar: Av. Vitória, 540 – Jardim Carapina','i')">📍 Como chegar</button>
+              </div>
+            </div>
+
+            <!-- CASTRAÇÃO - FILA -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;gap:1rem;flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:.7rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.6px;margin-bottom:.25rem;">Castração · ARC-4821</div>
+                  <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;letter-spacing:-.3px;">Rex <span style="font-weight:300;color:var(--ink3);">· Cão SRD Macho</span></div>
+                  <div style="font-size:.8rem;color:var(--ink4);margin-top:.2rem;">Centro de Zoonoses · Dra. Carla Mendes</div>
+                </div>
+                <span class="badge ba">4º na fila</span>
+              </div>
+              <!-- FILA VISUAL MELHORADA -->
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:.8rem;flex-wrap:wrap;">
+                <div style="width:30px;height:30px;border-radius:50%;background:var(--sage6);border:2px solid var(--sage4);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--sage);">✓</div>
+                <div style="flex:1;height:2px;background:var(--sage4);border-radius:2px;min-width:16px;"></div>
+                <div style="width:30px;height:30px;border-radius:50%;background:var(--sage6);border:2px solid var(--sage4);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--sage);">✓</div>
+                <div style="flex:1;height:2px;background:var(--sage4);border-radius:2px;min-width:16px;"></div>
+                <div style="width:30px;height:30px;border-radius:50%;background:var(--sage6);border:2px solid var(--sage4);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--sage);">✓</div>
+                <div style="flex:1;height:2px;background:var(--cream3);border-radius:2px;min-width:16px;"></div>
+                <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--sage2));border:2px solid var(--sage);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;box-shadow:0 0 0 3px var(--sage6);">4</div>
+                <div style="flex:1;height:2px;background:var(--cream3);border-radius:2px;min-width:16px;"></div>
+                <div style="width:30px;height:30px;border-radius:50%;background:var(--cream2);border:2px solid var(--cream3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--ink4);">5</div>
+                <div style="flex:1;height:2px;background:var(--cream3);border-radius:2px;min-width:16px;"></div>
+                <div style="width:30px;height:30px;border-radius:50%;background:var(--cream2);border:2px solid var(--cream3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--ink4);">✂️</div>
+              </div>
+              <div style="font-size:.75rem;color:var(--ink4);margin-bottom:.7rem;">Etapas: Cadastro ✓ · Elegibilidade ✓ · Local ✓ → <b style="color:var(--amber);">Aguardando vaga</b> → Agendamento → Procedimento</div>
+              <div class="pbar" style="margin-bottom:.5rem;"><div class="pfill" style="width:50%;"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink4);">
+                <span>Cadastrado 10/04/2025</span>
+                <span>~5 dias para agendamento</span>
+              </div>
+              <div class="alrt alrt-info" style="margin-top:.8rem;font-size:.8rem;padding:9px 14px;">🔔 Você receberá uma notificação quando chegar sua vez.</div>
+              <div style="display:flex;gap:8px;margin-top:.8rem;flex-wrap:wrap;">
+                <button class="btn btn-ghost-sage btn-sm" onclick="maView('solicit')">Ver detalhes completos</button>
+                <button class="btn btn-ghost-ink btn-sm" onclick="toast('Solicitação de cancelamento enviada.','w')">Cancelar solicitação</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:1.4rem;">
+            <!-- ADOÇÃO -->
+            <div class="card" style="border:1.5px solid #D8D0F0;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.8rem;gap:1rem;flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:.7rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.6px;margin-bottom:.25rem;">Adoção · ARC-4752</div>
+                  <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;letter-spacing:-.3px;">Bolinha <span style="font-weight:300;color:var(--ink3);">· Cão SRD Macho</span></div>
+                  <div style="font-size:.8rem;color:var(--ink4);margin-top:.2rem;">ONG Patinhas Felizes · Solicitado 05/04/2025</div>
+                </div>
+                <span class="badge bb">Em análise</span>
+              </div>
+              <!-- DOCS PROGRESS -->
+              <div style="margin-bottom:.9rem;">
+                <div style="font-size:.78rem;font-weight:600;color:var(--ink3);margin-bottom:.6rem;">Documentação (2/3 enviados)</div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:9px;font-size:.82rem;"><div style="width:20px;height:20px;border-radius:50%;background:var(--sage6);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--sage);flex-shrink:0;">✓</div><span style="color:var(--ink2);">RG / CNH</span><span class="badge bg" style="margin-left:auto;">Enviado</span></div>
+                  <div style="display:flex;align-items:center;gap:9px;font-size:.82rem;"><div style="width:20px;height:20px;border-radius:50%;background:var(--sage6);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--sage);flex-shrink:0;">✓</div><span style="color:var(--ink2);">Comprovante de residência</span><span class="badge bg" style="margin-left:auto;">Enviado</span></div>
+                  <div style="display:flex;align-items:center;gap:9px;font-size:.82rem;"><div style="width:20px;height:20px;border-radius:50%;background:var(--rust4);border:2px solid var(--rust3);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--rust);flex-shrink:0;">!</div><span style="color:var(--rust);font-weight:600;">Termo de responsabilidade</span><button class="btn btn-rust btn-sm" style="margin-left:auto;padding:4px 12px;font-size:12px;" onclick="toast('Termo enviado com sucesso!','s')">Enviar agora</button></div>
+                </div>
+              </div>
+              <div class="pbar" style="margin-bottom:.5rem;"><div class="pfill" style="width:66%;background:var(--sky);"></div></div>
+              <div style="font-size:.75rem;color:var(--ink4);">Documentação 66% completa · Aprovação pendente do documento final</div>
+            </div>
+
+            <!-- MEUS ANIMAIS MINI -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                <div style="font-family:var(--f-display);font-size:1.05rem;font-weight:600;letter-spacing:-.3px;">Meus animais</div>
+                <button class="btn btn-ghost-sage btn-sm" onclick="maView('animais')">Ver todos</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;gap:12px;padding:.8rem;background:var(--cream);border-radius:var(--r8);">
+                  <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#d8ecb8,#b8d890);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🐕</div>
+                  <div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:.9rem;">Rex</div><div style="font-size:.75rem;color:var(--ink4);">Cão · SRD · Macho · 3 anos</div></div>
+                  <span class="badge ba">Castração</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:.8rem;background:var(--cream);border-radius:var(--r8);">
+                  <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--rust4),var(--rust3));display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🐈</div>
+                  <div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:.9rem;">Mia</div><div style="font-size:.75rem;color:var(--ink4);">Gato · Siamês · Fêmea · 1 ano</div></div>
+                  <span class="badge bg">Agendada ✓</span>
+                </div>
+              </div>
+              <button class="btn btn-ghost-sage btn-sm btn-full" style="margin-top:.8rem;" onclick="go('castracao')">+ Cadastrar novo animal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SOLICITAÇÕES ── -->
+      <div id="ma-solicit" class="ma-view">
+        <div class="tbar" style="margin-bottom:1.8rem;">
+          <button class="tab on" id="ma0" onclick="swTab('ma',0)">Todas (3)</button>
+          <button class="tab" id="ma1" onclick="swTab('ma',1)">Castração / Vacinação</button>
+          <button class="tab" id="ma2" onclick="swTab('ma',2)">Adoção</button>
+          <button class="tab" id="ma3" onclick="swTab('ma',3)">Resgate</button>
+        </div>
+        <div class="tp on" id="map0">
+          <div style="display:flex;flex-direction:column;gap:18px;">
+
+            <!-- CASTRAÇÃO EXPANDIDA -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem;">
+                <div>
+                  <div style="font-size:.7rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.6px;margin-bottom:.3rem;">Castração · ARC-4821 · Cadastrado 10/04/2025</div>
+                  <div style="font-family:var(--f-display);font-size:1.2rem;font-weight:600;letter-spacing:-.3px;margin-bottom:.2rem;">Rex · Cão SRD Macho · 3 anos</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="badge bgr">Centro de Zoonoses</span><span class="badge bgr">Dra. Carla Mendes</span><span class="badge bgr">Serra Sede</span></div>
+                </div>
+                <span class="badge ba">Aguardando vaga</span>
+              </div>
+              <!-- TIMELINE COMPLETA -->
+              <div class="timeline" style="margin-bottom:1rem;">
+                <div class="tl-item"><div class="tl-dot sage">✓</div><div class="tl-content"><div class="tl-title">Cadastro enviado</div><div class="tl-sub">10/04/2025 às 14:32 · Sistema</div></div></div>
+                <div class="tl-item"><div class="tl-dot sage">✓</div><div class="tl-content"><div class="tl-title">Elegibilidade verificada automaticamente</div><div class="tl-sub">10/04/2025 às 14:33 · Automático</div></div></div>
+                <div class="tl-item"><div class="tl-dot sage">✓</div><div class="tl-content"><div class="tl-title">Local e instrutor confirmados</div><div class="tl-sub">10/04/2025 às 14:35 · Centro de Zoonoses · Dra. Carla Mendes</div></div></div>
+                <div class="tl-item"><div class="tl-dot amber">⏳</div><div class="tl-content"><div class="tl-title" style="color:var(--amber);">Aguardando vaga disponível <b>(4º na fila)</b></div><div class="tl-sub">Estimativa: ~5 dias úteis</div></div></div>
+                <div class="tl-item"><div class="tl-dot" style="background:var(--cream2);border:2px solid var(--cream3);color:var(--ink4);">📅</div><div class="tl-content"><div class="tl-title" style="color:var(--ink4);">Agendamento (aguardando)</div><div class="tl-sub">Você receberá notificação por e-mail e SMS</div></div></div>
+                <div class="tl-item"><div class="tl-dot" style="background:var(--cream2);border:2px solid var(--cream3);color:var(--ink4);">✂️</div><div class="tl-content"><div class="tl-title" style="color:var(--ink4);">Procedimento</div><div class="tl-sub">A definir</div></div></div>
+              </div>
+              <div style="display:flex;gap:8px;padding-top:.8rem;border-top:1px solid var(--cream);flex-wrap:wrap;">
+                <button class="btn btn-ghost-ink btn-sm" onclick="toast('Solicitação de cancelamento enviada. Você será recolocado ao final da fila.','w')">Cancelar</button>
+                <button class="btn btn-ghost-sage btn-sm" onclick="toast('Reagendamento solicitado!','s')">Solicitar reagendamento</button>
+                <button class="btn btn-ghost-ink btn-sm" onclick="toast('Protocolo copiado: ARC-4821','i')">📋 Copiar protocolo</button>
+              </div>
+            </div>
+
+            <!-- VACINAÇÃO EXPANDIDA -->
+            <div class="card" style="border-color:var(--sage4);">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+                <div>
+                  <div style="font-size:.7rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.6px;margin-bottom:.3rem;">Vacinação · ARC-4793 · Cadastrado 05/04/2025</div>
+                  <div style="font-family:var(--f-display);font-size:1.2rem;font-weight:600;letter-spacing:-.3px;margin-bottom:.2rem;">Mia · Gato Siamês Fêmea · 1 ano</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="badge bgr">UBS Jardim Carapina</span><span class="badge bgr">Dr. João Paulo</span></div>
+                </div>
+                <span class="badge bg">Agendado ✓</span>
+              </div>
+              <!-- COMPROMISSO DESTAQUE -->
+              <div style="background:linear-gradient(135deg,var(--sage6),#d8f0e4);border:1px solid var(--sage5);border-radius:var(--r12);padding:1rem 1.25rem;margin-bottom:1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                <div style="font-size:2.2rem;">📅</div>
+                <div style="flex:1;">
+                  <div style="font-weight:700;color:var(--sage);font-size:.95rem;">28 de Abril de 2025 — Terça-feira</div>
+                  <div style="font-size:.85rem;color:var(--sage2);margin-top:.2rem;">09:00 · UBS Jardim Carapina · Av. Vitória, 540 – Jardim Carapina</div>
+                </div>
+                <button class="btn btn-sage btn-sm" onclick="toast('Adicionado à agenda!','s')">+ Agenda</button>
+              </div>
+              <div class="alrt alrt-warn" style="margin-bottom:.8rem;">📋 <b>Lembre-se:</b> Jejum de 8h (sólidos) e 4h (líquidos). Traga o cartão de vacinação anterior.</div>
+              <div class="timeline">
+                <div class="tl-item"><div class="tl-dot sage">✓</div><div class="tl-content"><div class="tl-title">Cadastro e elegibilidade verificados</div><div class="tl-sub">05/04/2025 · Automático</div></div></div>
+                <div class="tl-item"><div class="tl-dot sage">✓</div><div class="tl-content"><div class="tl-title">Agendamento confirmado</div><div class="tl-sub">18/04/2025 · Notificado por e-mail</div></div></div>
+                <div class="tl-item"><div class="tl-dot" style="background:var(--cream2);border:2px solid var(--cream3);">💉</div><div class="tl-content"><div class="tl-title" style="color:var(--ink4);">Vacinação (aguardando)</div><div class="tl-sub">28/04/2025 às 09h</div></div></div>
+              </div>
+              <div style="display:flex;gap:8px;padding-top:.8rem;border-top:1px solid var(--cream);flex-wrap:wrap;">
+                <button class="btn btn-ghost-ink btn-sm" onclick="toast('Falta informada. Você será recolocado na fila conforme a política do programa.','w')">Informar falta</button>
+                <button class="btn btn-ghost-ink btn-sm" onclick="toast('Protocolo copiado: ARC-4793','i')">📋 Copiar protocolo</button>
+              </div>
+            </div>
+
+            <!-- ADOÇÃO EXPANDIDA -->
+            <div class="card" style="border-color:#D8D0F0;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+                <div>
+                  <div style="font-size:.7rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.6px;margin-bottom:.3rem;">Adoção · ARC-4752 · Solicitado 05/04/2025</div>
+                  <div style="font-family:var(--f-display);font-size:1.2rem;font-weight:600;letter-spacing:-.3px;margin-bottom:.2rem;">Bolinha · Cão SRD Macho · 3 anos</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="badge bgr">ONG Patinhas Felizes</span><span class="badge bgr">Carapina</span></div>
+                </div>
+                <span class="badge bb">Em análise</span>
+              </div>
+              <div class="alrt" style="background:#F0EBFF;border-left:3px solid #6A50C0;color:#3D2080;margin-bottom:1rem;">⚠️ Falta 1 documento para concluir a análise. <b style="cursor:pointer;text-decoration:underline;" onclick="maView('docs')">Ir para Documentos →</b></div>
+              <div class="timeline">
+                <div class="tl-item"><div class="tl-dot sage">✓</div><div class="tl-content"><div class="tl-title">Solicitação enviada e elegibilidade verificada</div><div class="tl-sub">05/04/2025</div></div></div>
+                <div class="tl-item"><div class="tl-dot sage">✓</div><div class="tl-content"><div class="tl-title">RG e comprovante enviados</div><div class="tl-sub">06/04/2025</div></div></div>
+                <div class="tl-item"><div class="tl-dot" style="background:#F0EBFF;border:2px solid #B0A0E0;color:#6A50C0;">!</div><div class="tl-content"><div class="tl-title" style="color:#6A50C0;font-weight:600;">Aguardando termo de responsabilidade</div><div class="tl-sub">Documento pendente de envio</div></div></div>
+                <div class="tl-item"><div class="tl-dot" style="background:var(--cream2);border:2px solid var(--cream3);color:var(--ink4);">🔍</div><div class="tl-content"><div class="tl-title" style="color:var(--ink4);">Análise pela ONG (aguardando)</div></div></div>
+                <div class="tl-item"><div class="tl-dot" style="background:var(--cream2);border:2px solid var(--cream3);color:var(--ink4);">🏠</div><div class="tl-content"><div class="tl-title" style="color:var(--ink4);">Aprovação final e retirada</div></div></div>
+              </div>
+              <div style="display:flex;gap:8px;padding-top:.8rem;border-top:1px solid var(--cream);flex-wrap:wrap;">
+                <button class="btn btn-rust btn-sm" onclick="maView('docs')">📄 Enviar documento pendente</button>
+                <button class="btn btn-ghost-ink btn-sm" onclick="toast('Solicitação de adoção cancelada.','w')">Cancelar solicitação</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tp" id="map1">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card card-sm"><div style="font-size:.7rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.6px;margin-bottom:.3rem;">Castração · ARC-4821</div><div style="font-family:var(--f-display);font-size:1.05rem;font-weight:600;letter-spacing:-.3px;">Rex · Cão SRD · 4º na fila</div><span class="badge ba">Aguardando vaga</span></div>
+            <div class="card card-sm"><div style="font-size:.7rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.6px;margin-bottom:.3rem;">Vacinação · ARC-4793</div><div style="font-family:var(--f-display);font-size:1.05rem;font-weight:600;letter-spacing:-.3px;">Mia · Gato · 28/04 às 09h</div><span class="badge bg">Agendado ✓</span></div>
+          </div>
+        </div>
+        <div class="tp" id="map2">
+          <div class="card card-sm"><div style="font-size:.7rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.6px;margin-bottom:.3rem;">Adoção · ARC-4752</div><div style="font-family:var(--f-display);font-size:1.05rem;font-weight:600;letter-spacing:-.3px;">Bolinha · Cão SRD · Documento pendente</div><span class="badge bb">Em análise</span></div>
+        </div>
+        <div class="tp" id="map3">
+          <div style="padding:2rem;text-align:center;color:var(--ink4);">
+            <div style="font-size:3rem;margin-bottom:.8rem;">🔍</div>
+            <p style="font-size:.875rem;">Nenhum resgate ou denúncia registrado com este CPF.</p>
+            <button class="btn btn-sky btn-sm" style="margin-top:1rem;" onclick="go('resgate')">Registrar uma ocorrência</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MEUS ANIMAIS ── -->
+      <div id="ma-animais" class="ma-view">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+          <div><div class="eyebrow">Cadastrados no programa</div><h3 class="h3">Meus animais</h3></div>
+          <button class="btn btn-sage btn-sm" onclick="go('castracao')">+ Cadastrar animal</button>
+        </div>
+        <div class="g2" style="margin-bottom:2rem;">
+          <div class="ma-acard">
+            <div style="height:130px;background:linear-gradient(135deg,#d8ecb8,#b8d890);display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;">
+              🐕
+              <span class="badge ba" style="position:absolute;top:10px;right:10px;">Castração pendente</span>
+            </div>
+            <div class="ma-acard-head">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div><div style="font-family:var(--f-display);font-size:1.2rem;font-weight:600;letter-spacing:-.3px;">Rex</div><div style="font-size:.8rem;color:var(--ink4);">Cão · SRD · Macho · 3 anos · 12kg</div></div>
+              </div>
+            </div>
+            <div class="ma-acard-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem;">
+                <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);"><div style="font-size:.68rem;color:var(--ink4);text-transform:uppercase;font-weight:700;letter-spacing:.4px;margin-bottom:.2rem;">Castração</div><div style="font-size:.82rem;font-weight:600;color:var(--amber);">Pendente</div></div>
+                <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);"><div style="font-size:.68rem;color:var(--ink4);text-transform:uppercase;font-weight:700;letter-spacing:.4px;margin-bottom:.2rem;">Vacinação</div><div style="font-size:.82rem;font-weight:600;color:var(--sage);">Atualizada</div></div>
+                <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);"><div style="font-size:.68rem;color:var(--ink4);text-transform:uppercase;font-weight:700;letter-spacing:.4px;margin-bottom:.2rem;">Microchip</div><div style="font-size:.82rem;font-weight:600;color:var(--sky);">RJ-00847213</div></div>
+                <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);"><div style="font-size:.68rem;color:var(--ink4);text-transform:uppercase;font-weight:700;letter-spacing:.4px;margin-bottom:.2rem;">Última visita</div><div style="font-size:.82rem;font-weight:600;color:var(--ink2);">Mar/2025</div></div>
+              </div>
+              <button class="btn btn-ghost-sage btn-sm btn-full" onclick="toast('Carteirinha digital do Rex gerada!','s')">📋 Ver carteirinha digital</button>
+            </div>
+          </div>
+          <div class="ma-acard">
+            <div style="height:130px;background:linear-gradient(135deg,var(--rust4),var(--rust3));display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;">
+              🐈
+              <span class="badge bg" style="position:absolute;top:10px;right:10px;">Tudo em dia ✓</span>
+            </div>
+            <div class="ma-acard-head">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div><div style="font-family:var(--f-display);font-size:1.2rem;font-weight:600;letter-spacing:-.3px;">Mia</div><div style="font-size:.8rem;color:var(--ink4);">Gato · Siamês · Fêmea · 1 ano · 3,5kg</div></div>
+              </div>
+            </div>
+            <div class="ma-acard-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem;">
+                <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);"><div style="font-size:.68rem;color:var(--ink4);text-transform:uppercase;font-weight:700;letter-spacing:.4px;margin-bottom:.2rem;">Castração</div><div style="font-size:.82rem;font-weight:600;color:var(--sage);">Realizada ✓</div></div>
+                <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);"><div style="font-size:.68rem;color:var(--ink4);text-transform:uppercase;font-weight:700;letter-spacing:.4px;margin-bottom:.2rem;">Vacinação</div><div style="font-size:.82rem;font-weight:600;color:var(--amber);">28/04/2025</div></div>
+                <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);"><div style="font-size:.68rem;color:var(--ink4);text-transform:uppercase;font-weight:700;letter-spacing:.4px;margin-bottom:.2rem;">Microchip</div><div style="font-size:.82rem;font-weight:600;color:var(--sky);">RJ-00912844</div></div>
+                <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);"><div style="font-size:.68rem;color:var(--ink4);text-transform:uppercase;font-weight:700;letter-spacing:.4px;margin-bottom:.2rem;">Última visita</div><div style="font-size:.82rem;font-weight:600;color:var(--ink2);">Abr/2025</div></div>
+              </div>
+              <button class="btn btn-ghost-sage btn-sm btn-full" onclick="toast('Carteirinha digital da Mia gerada!','s')">📋 Ver carteirinha digital</button>
+            </div>
+          </div>
+        </div>
+        <div style="padding:1.5rem;background:var(--cream2);border-radius:var(--r12);border:2px dashed var(--cream3);text-align:center;cursor:pointer;" onclick="go('castracao')">
+          <div style="font-size:2rem;margin-bottom:.5rem;">➕</div>
+          <div style="font-weight:600;font-size:.95rem;color:var(--ink2);margin-bottom:.25rem;">Cadastrar novo animal</div>
+          <p style="font-size:.8rem;color:var(--ink4);">Castração, vacinação ou registro no Programa Arca</p>
+        </div>
+      </div>
+
+      <!-- ── DOCUMENTOS ── -->
+      <div id="ma-docs" class="ma-view">
+        <div style="margin-bottom:1.5rem;"><div class="eyebrow">Central de documentos</div><h3 class="h3">Documentos enviados</h3></div>
+        <div class="alrt" style="background:#F0EBFF;border-left:3px solid #6A50C0;color:#3D2080;margin-bottom:1.5rem;">⚠️ Solicitação ARC-4752 (Adoção – Bolinha) aguarda 1 documento obrigatório.</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:2rem;">
+          <div class="card card-sm" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+            <div style="width:40px;height:40px;border-radius:var(--r8);background:var(--sage6);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📄</div>
+            <div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:.9rem;">RG / CNH</div><div style="font-size:.76rem;color:var(--ink4);">Enviado em 06/04/2025 · rg_mariajcao.pdf · 245 KB</div></div>
+            <div style="display:flex;gap:8px;align-items:center;"><span class="badge bg">Aprovado ✓</span><button class="btn btn-ghost-ink btn-sm" onclick="toast('Arquivo baixado!','s')">↓</button></div>
+          </div>
+          <div class="card card-sm" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+            <div style="width:40px;height:40px;border-radius:var(--r8);background:var(--sage6);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🏠</div>
+            <div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:.9rem;">Comprovante de residência</div><div style="font-size:.76rem;color:var(--ink4);">Enviado em 06/04/2025 · comp_residencia.pdf · 318 KB</div></div>
+            <div style="display:flex;gap:8px;align-items:center;"><span class="badge bg">Aprovado ✓</span><button class="btn btn-ghost-ink btn-sm" onclick="toast('Arquivo baixado!','s')">↓</button></div>
+          </div>
+          <div class="card card-sm" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border:1.5px solid var(--rust3);">
+            <div style="width:40px;height:40px;border-radius:var(--r8);background:var(--rust4);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">✍️</div>
+            <div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:.9rem;color:var(--rust);">Termo de responsabilidade</div><div style="font-size:.76rem;color:var(--ink4);">Obrigatório para ARC-4752 · Ainda não enviado</div></div>
+            <div style="display:flex;gap:8px;align-items:center;"><span class="badge br">Pendente</span><button class="btn btn-rust btn-sm" onclick="toast('Termo enviado! ARC-4752 em análise final.','s');this.closest('.card').querySelector('.badge').textContent='Enviado ✓';this.closest('.card').querySelector('.badge').className='badge bg';this.remove();">📤 Enviar</button></div>
+          </div>
+        </div>
+        <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;letter-spacing:-.3px;margin-bottom:1rem;">Enviar novo documento</div>
+        <div class="upload-zone" onclick="toast('Selecione o arquivo no explorador de arquivos!','i')">
+          <div class="upload-zone-icon">📁</div>
+          <p>Arraste arquivos aqui ou clique para selecionar<br><small>PDF, JPG, PNG · Máx. 10MB por arquivo</small></p>
+        </div>
+      </div>
+
+      <!-- ── NOTIFICAÇÕES ── -->
+      <div id="ma-notif" class="ma-view">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+          <div><div class="eyebrow">Central de avisos</div><h3 class="h3">Notificações <span style="font-size:1rem;font-weight:400;color:var(--ink4);">(3 não lidas)</span></h3></div>
+          <button class="btn btn-ghost-ink btn-sm" onclick="document.querySelectorAll('.notif-item.unread').forEach(n=>{n.classList.remove('unread');n.querySelector('.notif-dot').classList.add('read');});toast('Todas marcadas como lidas','s')">Marcar todas como lidas</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:2rem;">
+          <div class="notif-item unread">
+            <div class="notif-dot"></div>
+            <div style="flex:1;"><div style="font-weight:600;font-size:.9rem;margin-bottom:.2rem;">📅 Vacinação da Mia confirmada</div><div style="font-size:.82rem;color:var(--ink3);line-height:1.6;margin-bottom:.3rem;">Sua vacinação está agendada para <b>28/04/2025 às 09h</b> na UBS Jardim Carapina. Lembre-se do jejum de 8h.</div><div style="font-size:.73rem;color:var(--ink4);">Hoje · 10:23 · Agendamento</div></div>
+          </div>
+          <div class="notif-item unread">
+            <div class="notif-dot"></div>
+            <div style="flex:1;"><div style="font-weight:600;font-size:.9rem;margin-bottom:.2rem;">⚠️ Documento pendente – Adoção Bolinha</div><div style="font-size:.82rem;color:var(--ink3);line-height:1.6;margin-bottom:.3rem;">Falta enviar o Termo de Responsabilidade para concluir a análise da adoção ARC-4752. <span style="color:var(--sky);cursor:pointer;font-weight:600;" onclick="maView('docs')">Enviar agora →</span></div><div style="font-size:.73rem;color:var(--ink4);">Ontem · 14:05 · Documentos</div></div>
+          </div>
+          <div class="notif-item unread">
+            <div class="notif-dot"></div>
+            <div style="flex:1;"><div style="font-weight:600;font-size:.9rem;margin-bottom:.2rem;">🐕 Rex avançou na fila de castração</div><div style="font-size:.82rem;color:var(--ink3);line-height:1.6;margin-bottom:.3rem;">Rex passou de 6º para <b>4º lugar</b> na fila do Centro de Zoonoses. Previsão de agendamento: ~5 dias úteis.</div><div style="font-size:.73rem;color:var(--ink4);">16/04/2025 · 09:00 · Castração</div></div>
+          </div>
+          <div class="notif-item unread" style="border-left:3px solid var(--sky2);">
+            <div class="notif-dot" style="background:var(--sky2);"></div>
+            <div style="flex:1;">
+              <div style="font-weight:600;font-size:.9rem;margin-bottom:.2rem;">🚨 Denúncia RES-3401 — Equipe em campo</div>
+              <div style="font-size:.82rem;color:var(--ink3);line-height:1.6;margin-bottom:.3rem;">A Equipe B da SEMA está atendendo sua denúncia de animal ferido na Rua do Ipê, Carapina Grande. <b style="cursor:pointer;color:var(--sky);text-decoration:underline;" onclick="document.getElementById('den-section').scrollIntoView({behavior:'smooth'})">Acompanhar →</b></div>
+              <div style="font-size:.73rem;color:var(--ink4);">Hoje · 11:30 · Resgate · RES-3401</div>
+            </div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot read"></div>
+            <div style="flex:1;">
+              <div style="font-weight:600;font-size:.9rem;margin-bottom:.2rem;">✅ Denúncia RES-3218 encerrada</div>
+              <div style="font-size:.82rem;color:var(--ink3);line-height:1.6;margin-bottom:.3rem;">Seu caso de maus-tratos foi encerrado com sucesso. Animal resgatado e encaminhado ao Centro de Zoonoses.</div>
+              <div style="font-size:.73rem;color:var(--ink4);">06/03/2025 · 16:00 · Resgate · RES-3218</div>
+            </div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot read"></div>
+            <div style="flex:1;"><div style="font-weight:600;font-size:.9rem;margin-bottom:.2rem;">📋 Solicitação de adoção recebida</div><div style="font-size:.82rem;color:var(--ink3);line-height:1.6;margin-bottom:.3rem;">Sua solicitação de adoção do Bolinha (ARC-4752) foi recebida pela ONG Patinhas Felizes e está em análise.</div><div style="font-size:.73rem;color:var(--ink4);">05/04/2025 · 14:32 · Adoção</div></div>
+          </div>
+        </div>
+        <!-- ── ACOMPANHAMENTO DE DENÚNCIA ── -->
+        <div id="den-section" style="margin-bottom:2rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.2rem;">
+            <div>
+              <div class="eyebrow">Minhas ocorrências</div>
+              <h3 class="h3" style="font-size:1.4rem;">Acompanhamento de Denúncia</h3>
+            </div>
+            <button class="btn btn-sky btn-sm" onclick="go('resgate')">+ Nova denúncia</button>
+          </div>
+
+          <!-- CARD PRINCIPAL DA DENÚNCIA -->
+          <div style="border:1.5px solid var(--sky3);border-radius:var(--r16);overflow:hidden;background:var(--white);margin-bottom:1rem;">
+
+            <!-- HEADER DA DENÚNCIA -->
+            <div style="background:linear-gradient(135deg,#0D2E47,var(--sky));padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
+              <div>
+                <div style="font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.3rem;">Denúncia · RES-3401</div>
+                <div style="font-family:var(--f-display);font-size:1.3rem;font-weight:600;color:#fff;letter-spacing:-.3px;">Animal ferido em via pública</div>
+                <div style="font-size:.82rem;color:rgba(255,255,255,.65);margin-top:.3rem;">Registrado em 17/04/2025 às 09:14 · Anônimo</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+                <span style="background:rgba(255,180,0,.2);border:1px solid rgba(255,180,0,.4);color:#FFD878;padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:700;">🔄 Em atendimento</span>
+                <span style="font-size:.75rem;color:rgba(255,255,255,.45);">Atualizado há 2 horas</span>
+              </div>
+            </div>
+
+            <div style="padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+
+              <!-- COLUNA ESQUERDA: DETALHES + TIMELINE -->
+              <div style="display:flex;flex-direction:column;gap:1.2rem;">
+
+                <!-- DETALHES DO CASO -->
+                <div>
+                  <div style="font-size:.72rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.7rem;">Detalhes da ocorrência</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);">
+                      <div style="font-size:.68rem;color:var(--ink4);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:.2rem;">Tipo</div>
+                      <div style="font-size:.85rem;font-weight:600;color:var(--red2);">🔴 Animal ferido</div>
+                    </div>
+                    <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);">
+                      <div style="font-size:.68rem;color:var(--ink4);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:.2rem;">Prioridade</div>
+                      <div style="font-size:.85rem;font-weight:600;color:var(--red2);">Alta</div>
+                    </div>
+                    <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);grid-column:1/-1;">
+                      <div style="font-size:.68rem;color:var(--ink4);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:.2rem;">Localização</div>
+                      <div style="font-size:.85rem;font-weight:600;color:var(--ink2);">Rua do Ipê, próx. ao nº 340 – Carapina Grande</div>
+                    </div>
+                    <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);">
+                      <div style="font-size:.68rem;color:var(--ink4);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:.2rem;">Espécie</div>
+                      <div style="font-size:.85rem;font-weight:600;color:var(--ink2);">Cão · Porte médio</div>
+                    </div>
+                    <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);">
+                      <div style="font-size:.68rem;color:var(--ink4);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:.2rem;">Equipe designada</div>
+                      <div style="font-size:.85rem;font-weight:600;color:var(--ink2);">Equipe B · SEMA</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- DESCRIÇÃO -->
+                <div style="padding:.9rem;background:var(--sky4);border-radius:var(--r8);border-left:3px solid var(--sky3);">
+                  <div style="font-size:.7rem;font-weight:700;color:var(--sky);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;">Descrição registrada</div>
+                  <p style="font-size:.85rem;color:var(--sky);line-height:1.65;">"Cão com ferimento aparente na pata traseira direita, deitado na calçada há aproximadamente 3 horas. Não consegue se levantar. Parece assustado mas não agressivo."</p>
+                </div>
+
+                <!-- AÇÕES DO DENUNCIANTE -->
+                <div style="display:flex;flex-direction:column;gap:8px;padding-top:1rem;border-top:1px solid var(--cream);">
+                  <div style="font-size:.72rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.2rem;">Ações disponíveis</div>
+                  <button class="btn btn-sky btn-sm" onclick="openAddInfo()" style="justify-content:flex-start;gap:10px;">📎 Adicionar informação ou foto</button>
+                  <button class="btn btn-ghost-ink btn-sm" onclick="toast('Protocolo RES-3401 copiado!','s')" style="justify-content:flex-start;gap:10px;">📋 Copiar número do protocolo</button>
+                  <button class="btn btn-ghost-ink btn-sm" onclick="toast('Relatório enviado para arca@serra.es.gov.br','s')" style="justify-content:flex-start;gap:10px;">📤 Receber relatório por e-mail</button>
+                </div>
+              </div>
+
+              <!-- COLUNA DIREITA: TIMELINE DE STATUS -->
+              <div>
+                <div style="font-size:.72rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.9rem;">Linha do tempo</div>
+                <div style="display:flex;flex-direction:column;gap:0;">
+
+                  <div style="display:flex;gap:.9rem;padding-bottom:1.1rem;position:relative;">
+                    <div style="position:absolute;left:15px;top:32px;bottom:0;width:1.5px;background:var(--sage4);"></div>
+                    <div style="width:32px;height:32px;border-radius:50%;background:var(--sage);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;z-index:1;">✓</div>
+                    <div style="flex:1;padding-top:.25rem;">
+                      <div style="font-weight:700;font-size:.875rem;color:var(--sage);">Denúncia registrada</div>
+                      <div style="font-size:.78rem;color:var(--ink4);margin-top:.15rem;">17/04 · 09:14 · Sistema automático</div>
+                      <div style="font-size:.78rem;color:var(--ink3);margin-top:.2rem;background:var(--sage6);padding:5px 9px;border-radius:6px;display:inline-block;margin-top:.4rem;">Protocolo RES-3401 gerado</div>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;gap:.9rem;padding-bottom:1.1rem;position:relative;">
+                    <div style="position:absolute;left:15px;top:32px;bottom:0;width:1.5px;background:var(--sage4);"></div>
+                    <div style="width:32px;height:32px;border-radius:50%;background:var(--sage);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;z-index:1;">✓</div>
+                    <div style="flex:1;padding-top:.25rem;">
+                      <div style="font-weight:700;font-size:.875rem;color:var(--sage);">Triagem e priorização</div>
+                      <div style="font-size:.78rem;color:var(--ink4);margin-top:.15rem;">17/04 · 09:20 · Sistema automático</div>
+                      <div style="font-size:.78rem;color:var(--ink3);margin-top:.4rem;background:var(--sage6);padding:5px 9px;border-radius:6px;display:inline-block;">Classificado como <b>Alta Prioridade</b></div>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;gap:.9rem;padding-bottom:1.1rem;position:relative;">
+                    <div style="position:absolute;left:15px;top:32px;bottom:0;width:1.5px;background:var(--sage4);"></div>
+                    <div style="width:32px;height:32px;border-radius:50%;background:var(--sage);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;z-index:1;">✓</div>
+                    <div style="flex:1;padding-top:.25rem;">
+                      <div style="font-weight:700;font-size:.875rem;color:var(--sage);">Equipe designada</div>
+                      <div style="font-size:.78rem;color:var(--ink4);margin-top:.15rem;">17/04 · 10:05 · SEMA Serra</div>
+                      <div style="font-size:.78rem;color:var(--ink3);margin-top:.4rem;background:var(--sage6);padding:5px 9px;border-radius:6px;display:inline-block;">Equipe B em deslocamento</div>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;gap:.9rem;padding-bottom:1.1rem;position:relative;">
+                    <div style="position:absolute;left:15px;top:32px;bottom:0;width:1.5px;background:var(--cream3);"></div>
+                    <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--amber2),var(--amber));color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;z-index:1;box-shadow:0 0 0 3px var(--amber4);">⏳</div>
+                    <div style="flex:1;padding-top:.25rem;">
+                      <div style="font-weight:700;font-size:.875rem;color:var(--amber);">Atendimento no local</div>
+                      <div style="font-size:.78rem;color:var(--ink4);margin-top:.15rem;">17/04 · 11:30 · Equipe B em campo</div>
+                      <div style="font-size:.78rem;margin-top:.4rem;background:var(--amber4);border:1px solid var(--amber3);color:var(--amber);padding:5px 9px;border-radius:6px;display:inline-block;font-weight:600;">🔄 Em andamento agora</div>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;gap:.9rem;padding-bottom:1.1rem;position:relative;">
+                    <div style="position:absolute;left:15px;top:32px;bottom:0;width:1.5px;background:var(--cream3);"></div>
+                    <div style="width:32px;height:32px;border-radius:50%;background:var(--cream2);border:2px solid var(--cream3);color:var(--ink4);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;z-index:1;">🏥</div>
+                    <div style="flex:1;padding-top:.25rem;">
+                      <div style="font-weight:600;font-size:.875rem;color:var(--ink4);">Encaminhamento veterinário</div>
+                      <div style="font-size:.78rem;color:var(--ink4);margin-top:.15rem;">Aguardando avaliação no local</div>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;gap:.9rem;">
+                    <div style="width:32px;height:32px;border-radius:50%;background:var(--cream2);border:2px solid var(--cream3);color:var(--ink4);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;z-index:1;">✅</div>
+                    <div style="flex:1;padding-top:.25rem;">
+                      <div style="font-weight:600;font-size:.875rem;color:var(--ink4);">Caso encerrado</div>
+                      <div style="font-size:.78rem;color:var(--ink4);margin-top:.15rem;">A definir · Relatório final será enviado</div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- CONTATO DA EQUIPE -->
+                <div style="margin-top:1.2rem;padding:1rem;background:var(--cream);border-radius:var(--r8);">
+                  <div style="font-size:.72rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.6rem;">Contato da equipe responsável</div>
+                  <div style="display:flex;flex-direction:column;gap:5px;font-size:.83rem;">
+                    <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink3);">SEMA Serra</span><b>(27) 3291-2600</b></div>
+                    <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink3);">Ref. protocolo</span><b style="color:var(--sky);">RES-3401</b></div>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- end grid -->
+          </div><!-- end card denúncia -->
+
+          <!-- DENÚNCIA ENCERRADA (HISTÓRICO) -->
+          <div style="border:1px solid var(--cream3);border-radius:var(--r12);background:var(--white);overflow:hidden;">
+            <div style="padding:1rem 1.5rem;background:var(--cream);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;cursor:pointer;" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+              <div style="display:flex;align-items:center;gap.8rem;gap:1rem;">
+                <span class="badge bg">✓ Encerrada</span>
+                <div>
+                  <div style="font-weight:700;font-size:.9rem;color:var(--ink2);">Maus-tratos · RES-3218</div>
+                  <div style="font-size:.76rem;color:var(--ink4);">Rua Boa Vista, 88 – Laranjeiras · 02/03/2025</div>
+                </div>
+              </div>
+              <span style="font-size:.8rem;color:var(--ink4);">Ver detalhes ▾</span>
+            </div>
+            <div style="display:none;padding:1.2rem 1.5rem;">
+              <div class="alrt alrt-ok" style="margin-bottom:1rem;">✅ Caso encerrado em 06/03/2025. Animal resgatado e encaminhado ao Centro de Zoonoses.</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:.82rem;">
+                <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);"><div style="color:var(--ink4);font-size:.68rem;font-weight:700;text-transform:uppercase;margin-bottom:.2rem;">Tipo</div><div style="font-weight:600;">Maus-tratos</div></div>
+                <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);"><div style="color:var(--ink4);font-size:.68rem;font-weight:700;text-transform:uppercase;margin-bottom:.2rem;">Duração</div><div style="font-weight:600;">4 dias</div></div>
+                <div style="padding:.7rem;background:var(--cream);border-radius:var(--r8);"><div style="color:var(--ink4);font-size:.68rem;font-weight:700;text-transform:uppercase;margin-bottom:.2rem;">Desfecho</div><div style="font-weight:600;color:var(--sage);">Animal salvo ✓</div></div>
+              </div>
+              <button class="btn btn-ghost-ink btn-sm" style="margin-top:1rem;" onclick="toast('Relatório RES-3218 enviado para seu e-mail!','s')">📄 Relatório completo</button>
+            </div>
+          </div>
+
+        </div><!-- end acompanhamento de denúncia -->
+
+        <!-- PREFERÊNCIAS DE NOTIF -->
+        <div class="card">
+          <div style="font-family:var(--f-display);font-size:1.05rem;font-weight:600;letter-spacing:-.3px;margin-bottom:1rem;">Preferências de notificação</div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;"><div><div style="font-weight:600;font-size:.875rem;">Atualizações de fila de castração</div><div style="font-size:.78rem;color:var(--ink4);">Posição na fila, vagas disponíveis</div></div><div class="toggle on" onclick="this.classList.toggle('on');toast('Preferência atualizada!','s')"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--cream);padding-top:14px;"><div><div style="font-weight:600;font-size:.875rem;">Confirmações de agendamento</div><div style="font-size:.78rem;color:var(--ink4);">Data, local e instrutor confirmados</div></div><div class="toggle on" onclick="this.classList.toggle('on');toast('Preferência atualizada!','s')"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--cream);padding-top:14px;"><div><div style="font-weight:600;font-size:.875rem;">Lembretes de procedimento</div><div style="font-size:.78rem;color:var(--ink4);">24h e 2h antes do agendamento</div></div><div class="toggle on" onclick="this.classList.toggle('on');toast('Preferência atualizada!','s')"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--cream);padding-top:14px;"><div><div style="font-weight:600;font-size:.875rem;">Atualizações de adoção</div><div style="font-size:.78rem;color:var(--ink4);">Status de análise, documentos</div></div><div class="toggle on" onclick="this.classList.toggle('on');toast('Preferência atualizada!','s')"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--cream);padding-top:14px;"><div><div style="font-weight:600;font-size:.875rem;">Atualizações de denúncia e resgate</div><div style="font-size:.78rem;color:var(--ink4);">Equipe designada, andamento, encerramento</div></div><div class="toggle on" onclick="this.classList.toggle('on');toast('Preferência atualizada!','s')"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--cream);padding-top:14px;"><div><div style="font-weight:600;font-size:.875rem;">Eventos e agenda educativa</div><div style="font-size:.78rem;color:var(--ink4);">Novos eventos, confirmações</div></div><div class="toggle" onclick="this.classList.toggle('on');toast('Preferência atualizada!','s')"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── HISTÓRICO ── -->
+      <div id="ma-hist" class="ma-view">
+        <div style="margin-bottom:1.5rem;"><div class="eyebrow">Registro completo</div><h3 class="h3">Histórico de atividades</h3></div>
+        <div style="display:flex;flex-direction:column;gap:0;">
+          <div class="hist-item"><div class="hist-badge" style="background:var(--sage6);border:2px solid var(--sage4);">✂️</div><div style="flex:1;"><div style="font-size:.72rem;color:var(--ink4);font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-bottom:.15rem;">Hoje · ARC-4821</div><div style="font-weight:600;font-size:.9rem;color:var(--ink2);">Rex avançou para 4º lugar na fila de castração</div><div style="font-size:.8rem;color:var(--ink4);margin-top:.1rem;">Centro de Zoonoses · Dra. Carla Mendes</div></div></div>
+          <div class="hist-item"><div class="hist-badge" style="background:var(--sage6);border:2px solid var(--sage4);">💉</div><div style="flex:1;"><div style="font-size:.72rem;color:var(--ink4);font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-bottom:.15rem;">18/04/2025 · ARC-4793</div><div style="font-weight:600;font-size:.9rem;color:var(--ink2);">Vacinação da Mia agendada para 28/04</div><div style="font-size:.8rem;color:var(--ink4);margin-top:.1rem;">UBS Jardim Carapina · Dr. João Paulo</div></div></div>
+          <div class="hist-item"><div class="hist-badge" style="background:var(--sky4);border:2px solid var(--sky3);">🏠</div><div style="flex:1;"><div style="font-size:.72rem;color:var(--ink4);font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-bottom:.15rem;">06/04/2025 · ARC-4752</div><div style="font-weight:600;font-size:.9rem;color:var(--ink2);">Documentos RG e comprovante enviados para adoção</div><div style="font-size:.8rem;color:var(--ink4);margin-top:.1rem;">ONG Patinhas Felizes · Bolinha</div></div></div>
+          <div class="hist-item"><div class="hist-badge" style="background:var(--rust4);border:2px solid var(--rust3);">🐕</div><div style="flex:1;"><div style="font-size:.72rem;color:var(--ink4);font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-bottom:.15rem;">05/04/2025 · ARC-4752</div><div style="font-weight:600;font-size:.9rem;color:var(--ink2);">Solicitação de adoção do Bolinha enviada</div><div style="font-size:.8rem;color:var(--ink4);margin-top:.1rem;">Programa Arca · ONG Patinhas Felizes</div></div></div>
+          <div class="hist-item"><div class="hist-badge" style="background:var(--sage6);border:2px solid var(--sage4);">✅</div><div style="flex:1;"><div style="font-size:.72rem;color:var(--ink4);font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-bottom:.15rem;">10/04/2025 · ARC-4821</div><div style="font-weight:600;font-size:.9rem;color:var(--ink2);">Cadastro do Rex aprovado — castração em fila</div><div style="font-size:.8rem;color:var(--ink4);margin-top:.1rem;">Elegibilidade verificada automaticamente</div></div></div>
+          <div class="hist-item"><div class="hist-badge" style="background:var(--amber4);border:2px solid var(--amber3);">📅</div><div style="flex:1;"><div style="font-size:.72rem;color:var(--ink4);font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-bottom:.15rem;">Feb/2025 · ARC-3190</div><div style="font-weight:600;font-size:.9rem;color:var(--ink2);">Castração da Mia concluída com sucesso</div><div style="font-size:.8rem;color:var(--ink4);margin-top:.1rem;">Centro de Zoonoses · Dra. Fernanda Luz · Avaliação: ★★★★★</div></div></div>
+          <div class="hist-item"><div class="hist-badge" style="background:var(--cream2);border:2px solid var(--cream3);">🐈</div><div style="flex:1;"><div style="font-size:.72rem;color:var(--ink4);font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-bottom:.15rem;">Jan/2025 · ARC-3041</div><div style="font-weight:600;font-size:.9rem;color:var(--ink2);">Mia cadastrada no Programa Arca</div><div style="font-size:.8rem;color:var(--ink4);margin-top:.1rem;">Primeiro acesso ao sistema</div></div></div>
+        </div>
+      </div>
+
+      <!-- ── CONFIGURAÇÕES ── -->
+      <div id="ma-config" class="ma-view">
+        <div style="margin-bottom:1.5rem;"><div class="eyebrow">Conta e preferências</div><h3 class="h3">Configurações</h3></div>
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:1.4rem;">
+            <div class="card">
+              <div style="font-family:var(--f-display);font-size:1.05rem;font-weight:600;letter-spacing:-.3px;margin-bottom:1.2rem;">👤 Dados pessoais</div>
+              <div class="fgrid">
+                <div class="fld"><label>Nome completo</label><input value="Maria João Silva"></div>
+                <div class="fld"><label>CPF</label><input value="123.456.789-00" disabled style="background:var(--cream);color:var(--ink4);"></div>
+                <div class="fld"><label>Telefone</label><input value="(27) 9 9999-8888"></div>
+                <div class="fld"><label>E-mail</label><input value="maria@email.com"></div>
+                <div class="fld full"><label>Endereço</label><input value="Rua das Flores, 120 – Carapina, Serra/ES"></div>
+                <div class="fld"><label>Bairro</label><select><option selected>Carapina</option><option>Laranjeiras</option><option>Serra Sede</option></select></div>
+                <div class="fld"><label>CEP</label><input value="29160-000"></div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:1rem;"><button class="btn btn-sage btn-sm" onclick="toast('Dados atualizados com sucesso!','s')">Salvar alterações</button></div>
+            </div>
+            <div class="card">
+              <div style="font-family:var(--f-display);font-size:1.05rem;font-weight:600;letter-spacing:-.3px;margin-bottom:1rem;">🔐 Segurança</div>
+              <div class="fgrid">
+                <div class="fld full"><label>Senha atual</label><input type="password" placeholder="••••••••"></div>
+                <div class="fld"><label>Nova senha</label><input type="password" placeholder="••••••••"></div>
+                <div class="fld"><label>Confirmar nova senha</label><input type="password" placeholder="••••••••"></div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:1rem;"><button class="btn btn-ghost-ink btn-sm" onclick="toast('Senha alterada com sucesso!','s')">Alterar senha</button></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1.4rem;">
+            <div class="card">
+              <div style="font-family:var(--f-display);font-size:1.05rem;font-weight:600;letter-spacing:-.3px;margin-bottom:1rem;">🔔 Canal de notificação</div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;"><div><div style="font-weight:600;font-size:.875rem;">E-mail</div><div style="font-size:.78rem;color:var(--ink4);">maria@email.com</div></div><div class="toggle on" onclick="this.classList.toggle('on');toast('Preferência atualizada!','s')"></div></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid var(--cream);padding-top:12px;"><div><div style="font-weight:600;font-size:.875rem;">SMS / WhatsApp</div><div style="font-size:.78rem;color:var(--ink4);">(27) 9 9999-8888</div></div><div class="toggle on" onclick="this.classList.toggle('on');toast('Preferência atualizada!','s')"></div></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid var(--cream);padding-top:12px;"><div><div style="font-weight:600;font-size:.875rem;">Notificações push</div><div style="font-size:.78rem;color:var(--ink4);">No navegador</div></div><div class="toggle" onclick="this.classList.toggle('on');toast('Notificações push ativadas!','s')"></div></div>
+              </div>
+            </div>
+            <div class="card card-sm" style="background:var(--cream);cursor:pointer;" onclick="toast('Acessibilidade: fonte aumentada!','i')">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;"><div><div style="font-weight:600;font-size:.875rem;">♿ Acessibilidade</div><div style="font-size:.78rem;color:var(--ink4);">Tamanho de fonte e contraste</div></div><span style="color:var(--ink4);">→</span></div>
+            </div>
+            <div class="card card-sm" style="background:var(--red4);border-color:var(--red3);">
+              <div style="font-weight:700;font-size:.875rem;color:var(--red2);margin-bottom:.4rem;">Zona de perigo</div>
+              <p style="font-size:.8rem;color:var(--red);line-height:1.6;margin-bottom:.8rem;">Excluir conta apagará todos os dados pessoais. Solicitações em andamento serão canceladas.</p>
+              <button class="btn btn-sm" style="background:var(--red4);color:var(--red2);border:1px solid var(--red3);" onclick="toast('Para excluir a conta, entre em contato com arca@serra.es.gov.br','w')">Solicitar exclusão de conta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ╔══ ADMIN ══╗ -->
+<div id="pg-admin" class="page">
+  <div class="ph ink">
+    <div class="ph-in">
+      <div class="bc"><span onclick="go('home')">Início</span><span class="bc-sep">›</span><span>Administração</span></div>
+      <h1>Painel Administrativo</h1>
+      <p>Gestão completa do Programa Arca · Prefeitura de Serra · ES · Acesso restrito.</p>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="w">
+      <div class="g4" style="margin-bottom:2.5rem;">
+        <div class="dstat"><div class="dstat-n" style="color:var(--sage2);">2.840</div><div class="dstat-l">Castrações realizadas</div><div class="dstat-d up">↑ +124 este mês</div></div>
+        <div class="dstat"><div class="dstat-n" style="color:var(--rust);">1.120</div><div class="dstat-l">Adoções concluídas</div><div class="dstat-d up">↑ +38 este mês</div></div>
+        <div class="dstat"><div class="dstat-n" style="color:var(--sky);">380</div><div class="dstat-l">Resgates atendidos</div><div class="dstat-d up">↑ +12 este mês</div></div>
+        <div class="dstat"><div class="dstat-n" style="color:var(--amber2);">67</div><div class="dstat-l">Pendentes</div><div class="dstat-d dn">↓ -8 vs semana</div></div>
+      </div>
+      <div class="g2">
+        <div>
+          <div class="card" style="margin-bottom:1.5rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;flex-wrap:wrap;gap:.8rem;">
+              <div style="font-family:var(--f-display);font-size:1.15rem;font-weight:600;letter-spacing:-.3px;">📋 Triagem de solicitações</div>
+              <div style="display:flex;gap:8px;"><button class="btn btn-ghost-sage btn-sm" onclick="toast('Exportado!','s')">Exportar CSV</button><button class="btn btn-sage btn-sm" onclick="toast('Relatório PDF gerado!','s')">Gerar PDF</button></div>
+            </div>
+            <div class="tbar">
+              <button class="tab on" onclick="swTab('ad',0)">Todos (67)</button>
+              <button class="tab" onclick="swTab('ad',1)">Castração (34)</button>
+              <button class="tab" onclick="swTab('ad',2)">Adoção (21)</button>
+              <button class="tab" onclick="swTab('ad',3)">Resgates (12)</button>
+            </div>
+            <div class="tp on" id="adp0">
+              <div class="twrap">
+                <table>
+                  <thead><tr><th>Protocolo</th><th>Tipo</th><th>Solicitante</th><th>Data</th><th>Status</th><th>Ação</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>ARC-4831</b></td><td>Castração</td><td>Ana Silva</td><td>17/04</td><td><span class="badge ba">Pendente</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-sage btn-sm" onclick="adminAprovar(this)">✓ Aprovar</button><button class="btn btn-ghost-ink btn-sm" onclick="toast('Solicitação rejeitada','e')">✕</button></div></td></tr>
+                    <tr><td><b>ARC-4829</b></td><td>Adoção</td><td>Carlos Souza</td><td>16/04</td><td><span class="badge bb">Análise</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-sage btn-sm" onclick="adminAprovar(this)">✓ Aprovar</button><button class="btn btn-ghost-ink btn-sm" onclick="toast('Devolvido para revisão','w')">↩</button></div></td></tr>
+                    <tr><td><b>RES-3401</b></td><td>Resgate</td><td>Anônimo</td><td>17/04</td><td><span class="badge br">Urgente</span></td><td><button class="btn btn-sky btn-sm" onclick="adminAprovar(this)">🚨 Despachar</button></td></tr>
+                    <tr><td><b>ARC-4825</b></td><td>Castração</td><td>Maria Costa</td><td>15/04</td><td><span class="badge ba">Pendente</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-sage btn-sm" onclick="adminAprovar(this)">✓ Aprovar</button><button class="btn btn-ghost-ink btn-sm" onclick="toast('Rejeitada','e')">✕</button></div></td></tr>
+                    <tr><td><b>ARC-4818</b></td><td>Adoção ONG</td><td>Patinhas Felizes</td><td>14/04</td><td><span class="badge bb">Análise</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-sage btn-sm" onclick="adminAprovar(this)">✓ Aprovar</button><button class="btn btn-ghost-ink btn-sm" onclick="toast('Devolvido','w')">↩</button></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="tp" id="adp1"><p style="font-size:.875rem;color:var(--ink4);padding:.8rem 0;">34 solicitações de castração pendentes.</p></div>
+            <div class="tp" id="adp2"><p style="font-size:.875rem;color:var(--ink4);padding:.8rem 0;">21 solicitações de adoção em análise.</p></div>
+            <div class="tp" id="adp3"><p style="font-size:.875rem;color:var(--ink4);padding:.8rem 0;">12 resgates registrados este mês.</p></div>
+          </div>
+          <!-- NOTIFICAR FILA -->
+          <div class="card">
+            <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;margin-bottom:1rem;letter-spacing:-.3px;">📢 Notificar usuários</div>
+            <div class="fgrid">
+              <div class="fld"><label>Segmento</label><select><option>Fila de espera</option><option>Todos os cadastrados</option><option>ONGs ativas</option><option>Instrutores</option></select></div>
+              <div class="fld"><label>Tipo</label><select><option>Nova vaga disponível</option><option>Cancelamento</option><option>Reagendamento</option><option>Aviso geral</option></select></div>
+              <div class="fld full"><label>Mensagem</label><textarea placeholder="Texto da notificação..."></textarea></div>
+            </div>
+            <div style="margin-top:1rem;"><button class="btn btn-sage" onclick="toast('Notificações enviadas para 47 usuários na fila!','s')">📢 Enviar notificações</button></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+          <div class="card">
+            <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;margin-bottom:1.2rem;letter-spacing:-.3px;">📊 Ocupação dos locais</div>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div><div style="display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.4rem;"><span style="font-weight:500;">Centro de Zoonoses</span><span style="color:var(--sage);font-weight:600;">12/30</span></div><div class="pbar"><div class="pfill" style="width:40%;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.4rem;"><span style="font-weight:500;">UBS Jardim Carapina</span><span style="color:var(--amber);font-weight:600;">27/30</span></div><div class="pbar"><div class="pfill warn" style="width:90%;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.4rem;"><span style="font-weight:500;">Clínica Parceira</span><span style="color:var(--sage);font-weight:600;">7/20</span></div><div class="pbar"><div class="pfill" style="width:35%;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.4rem;"><span style="font-weight:500;">UPA Carapina Grande</span><span style="color:var(--red2);font-weight:600;">30/30</span></div><div class="pbar"><div class="pfill danger" style="width:100%;"></div></div></div>
+            </div>
+            <button class="btn btn-sage btn-sm btn-full" style="margin-top:1.2rem;" onclick="toast('Nova vaga adicionada!','s')">+ Adicionar vaga</button>
+          </div>
+          <div class="card">
+            <div style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;margin-bottom:1rem;letter-spacing:-.3px;">📈 Este mês</div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:.875rem;color:var(--ink3);">Taxa de adoção</span><div style="display:flex;align-items:center;gap:8px;"><div style="width:80px;"><div class="pbar"><div class="pfill" style="width:74%;"></div></div></div><span style="font-size:.85rem;font-weight:600;color:var(--sage);">74%</span></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:.875rem;color:var(--ink3);">Resgates solucionados</span><div style="display:flex;align-items:center;gap:8px;"><div style="width:80px;"><div class="pbar"><div class="pfill" style="width:88%;"></div></div></div><span style="font-size:.85rem;font-weight:600;color:var(--sage);">88%</span></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:.875rem;color:var(--ink3);">Satisfação geral</span><div style="display:flex;align-items:center;gap:8px;"><div style="width:80px;"><div class="pbar"><div class="pfill" style="width:92%;"></div></div></div><span style="font-size:.85rem;font-weight:600;color:var(--sage);">4,8 ★</span></div></div>
+            </div>
+          </div>
+          <div class="card card-sm" style="background:var(--red4);border-color:var(--red3);">
+            <div style="font-weight:700;font-size:.875rem;color:var(--red2);margin-bottom:.4rem;">🚨 Alertas</div>
+            <div style="font-size:.8rem;color:var(--red);line-height:1.65;">UPA Carapina Grande lotada. UBS Jardim Carapina próxima ao limite (90%). Considere abrir novo ponto.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ╔══ MODAL: ANIMAL ══╗ -->
+<div class="mbk" id="m-animal">
+  <div class="mbox" style="max-width:680px;">
+    <div class="mhead"><h2 id="m-aname">Animal</h2><button class="mclose" onclick="closeM('m-animal')">✕</button></div>
+    <div id="m-abody"></div>
+  </div>
+</div>
+
+<!-- ╔══ MODAL: ADOÇÃO ══╗ -->
+<div class="mbk" id="m-adocao">
+  <div class="mbox">
+    <div class="mhead"><h2>❤️ Solicitar Adoção</h2><button class="mclose" onclick="closeM('m-adocao')">✕</button></div>
+    <div id="m-ainfo" style="padding:.75rem 1rem;background:var(--rust4);border-radius:var(--r8);margin-bottom:1.2rem;font-size:.875rem;line-height:1.65;color:var(--rust);border:1px solid var(--rust3);"></div>
+    <div class="alrt alrt-info">ℹ️ Protocolo por e-mail em até 2 dias úteis. Documentos serão solicitados na próxima etapa.</div>
+    <div class="fgrid" style="margin-top:1rem;">
+      <div class="fld"><label>Nome completo *</label><input placeholder="Seu nome"></div>
+      <div class="fld"><label>CPF *</label><input placeholder="000.000.000-00"></div>
+      <div class="fld full"><label>Endereço *</label><input placeholder="Serra/ES"></div>
+      <div class="fld"><label>Tipo de moradia</label><select><option>Casa com quintal</option><option>Casa sem quintal</option><option>Apartamento</option></select></div>
+      <div class="fld"><label>Outros animais?</label><select><option>Não</option><option>Sim, cão</option><option>Sim, gato</option><option>Sim, ambos</option></select></div>
+      <div class="fld full"><label>Motivação</label><textarea placeholder="Por que deseja adotar? Descreva um pouco sobre sua rotina..."></textarea></div>
+    </div>
+    <!-- ELEGIBILIDADE -->
+    <div style="margin-top:1rem;padding:1rem;background:var(--cream);border-radius:var(--r12);">
+      <div style="font-weight:600;font-size:.8rem;margin-bottom:.7rem;color:var(--ink2);">🔍 Critérios de elegibilidade</div>
+      <div class="elig-item ok"><div class="elig-icon">✓</div><div class="elig-text">Residente de Serra/ES</div></div>
+      <div class="elig-item ok"><div class="elig-icon">✓</div><div class="elig-text">Sem adoção em andamento neste CPF</div></div>
+      <div class="elig-item warn"><div class="elig-icon">!</div><div class="elig-text">Documentos obrigatórios serão solicitados após aprovação inicial</div></div>
+    </div>
+    <div style="display:flex;gap:11px;margin-top:1.3rem;">
+      <button class="btn btn-ghost-ink btn-full" onclick="closeM('m-adocao')">Cancelar</button>
+      <button class="btn btn-rust btn-full" onclick="submitAdocao()">Enviar solicitação</button>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══ MODAL: RATING ══╗ -->
+<div class="mbk" id="m-rating">
+  <div class="mbox" style="max-width:440px;">
+    <div class="mhead"><h2>⭐ Avaliar Instrutor</h2><button class="mclose" onclick="closeM('m-rating')">✕</button></div>
+    <div id="m-rname" style="font-family:var(--f-display);font-size:1.1rem;font-weight:600;margin-bottom:1rem;color:var(--ink2);"></div>
+    <div style="font-size:.875rem;font-weight:600;color:var(--ink3);margin-bottom:.5rem;">Sua avaliação</div>
+    <div class="rate-stars" id="rate-stars">
+      <span class="rate-star lit" onclick="setRating(1)">★</span>
+      <span class="rate-star lit" onclick="setRating(2)">★</span>
+      <span class="rate-star lit" onclick="setRating(3)">★</span>
+      <span class="rate-star lit" onclick="setRating(4)">★</span>
+      <span class="rate-star" onclick="setRating(5)">★</span>
+    </div>
+    <div class="fld" style="margin:1rem 0;"><label>Comentário (opcional)</label><textarea placeholder="Como foi sua experiência? O que pode melhorar?"></textarea></div>
+    <button class="btn btn-sage btn-full" onclick="submitRating()">Enviar avaliação</button>
+  </div>
+</div>
+
+<!-- ╔══ MODAL: ONG ══╗ -->
+<div class="mbk" id="m-ong">
+  <div class="mbox">
+    <div class="mhead"><h2>🐾 Cadastrar Animal (ONG)</h2><button class="mclose" onclick="closeM('m-ong')">✕</button></div>
+    <div class="fgrid">
+      <div class="fld"><label>Nome do animal *</label><input placeholder="Nome"></div>
+      <div class="fld"><label>Espécie *</label><select><option>Cão</option><option>Gato</option></select></div>
+      <div class="fld"><label>Sexo</label><select><option>Macho</option><option>Fêmea</option></select></div>
+      <div class="fld"><label>Idade</label><input placeholder="Ex: 2 anos"></div>
+      <div class="fld"><label>Porte</label><select><option>Pequeno</option><option>Médio</option><option>Grande</option></select></div>
+      <div class="fld"><label>Peso (kg)</label><input type="number"></div>
+      <div class="fld full"><label>Castrado?</label><select><option>Sim</option><option>Não</option><option>Agendado</option></select></div>
+      <div class="fld full"><label>Histórico de saúde</label><textarea placeholder="Vacinações, doenças, medicamentos..."></textarea></div>
+      <div class="fld full"><label>Personalidade</label><textarea placeholder="Descreva o comportamento, convívio com outros animais, crianças..."></textarea></div>
+      <div class="fld full"><label>Foto do animal</label><div class="upload-zone" onclick="toast('Foto adicionada!','s')"><div class="upload-zone-icon">📷</div><p>Clique para enviar a foto<br><small>JPG, PNG · máx 5MB</small></p></div></div>
+    </div>
+    <div style="margin-top:1.2rem;"><button class="btn btn-sage btn-full" onclick="closeM('m-ong');toast('Animal cadastrado com sucesso! Será revisado em até 48h.','s')">Cadastrar para adoção</button></div>
+  </div>
+</div>
+
+<!-- ╔══ MODAL: ADD INFO DENÚNCIA ══╗ -->
+<div class="mbk" id="m-addinfo">
+  <div class="mbox" style="max-width:480px;">
+    <div class="mhead">
+      <h2>📎 Adicionar informação</h2>
+      <button class="mclose" onclick="closeM('m-addinfo')">✕</button>
+    </div>
+    <div style="font-size:.82rem;color:var(--ink3);margin-bottom:1.2rem;padding:.75rem 1rem;background:var(--sky4);border-radius:var(--r8);border-left:3px solid var(--sky3);">
+      Protocolo <b style="color:var(--sky);">RES-3401</b> · Animal ferido · Carapina Grande
+    </div>
+    <div class="fld" style="margin-bottom:1rem;">
+      <label>Tipo de informação</label>
+      <select>
+        <option>Nova observação sobre o animal</option>
+        <option>Atualização de localização</option>
+        <option>O animal se moveu / não está mais lá</option>
+        <option>Informação sobre o responsável</option>
+        <option>Outra informação relevante</option>
+      </select>
+    </div>
+    <div class="fld" style="margin-bottom:1rem;">
+      <label>Mensagem</label>
+      <textarea placeholder="Descreva a nova informação que deseja adicionar à ocorrência..."></textarea>
+    </div>
+    <div class="fld" style="margin-bottom:1.2rem;">
+      <label>Foto ou vídeo (opcional)</label>
+      <div class="upload-zone" onclick="toast('Arquivo selecionado!','s')">
+        <div class="upload-zone-icon">📸</div>
+        <p>Clique para enviar uma evidência<br><small>JPG, PNG, MP4 · máx. 20MB</small></p>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-ghost-ink btn-full" onclick="closeM('m-addinfo')">Cancelar</button>
+      <button class="btn btn-sky btn-full" onclick="closeM('m-addinfo');toast('✅ Informação adicionada ao protocolo RES-3401!','s')">Enviar informação</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST STACK -->
+<div class="tstack" id="tstack"></div>
+
+<script>
+// ── ROUTER ──────────────────────────
+let cur='home';
+const pages=['home','castracao','adocao','resgate','agenda','instrutor','minha-area','admin'];
+function go(id){
+  if(cur===id)return;
+  const from=document.getElementById('pg-'+cur);
+  const to=document.getElementById('pg-'+id);
+  if(!to||!from)return;
+  from.classList.remove('on');
+  to.classList.add('on');
+  to.style.animation='none';
+  requestAnimationFrame(()=>to.style.animation='');
+  cur=id;
+  window.scrollTo({top:0,behavior:'smooth'});
+  // nav highlight
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  const map={castracao:'nl-cast',adocao:'nl-adoc',resgate:'nl-resg',agenda:'nl-agnd',instrutor:'nl-inst','minha-area':'nl-area'};
+  if(map[id]){const el=document.getElementById(map[id]);if(el)el.classList.add('on');}
+  const nav=document.getElementById('nav');
+  if(id==='home'){nav.classList.remove('solid');}else{nav.classList.add('solid');}
+}
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('nav');
+  if(cur==='home'){window.scrollY>60?nav.classList.add('scrolled'):nav.classList.remove('scrolled');}
+});
+
+// ── TABS ──────────────────────────────
+const tabGroups={
+  ct:{tabs:['ct0','ct1','ct2','ct3'],panes:['ctp0','ctp1','ctp2','ctp3']},
+  it:{tabs:['it0','it1','it2'],panes:['itp0','itp1','itp2']},
+  ma:{tabs:['ma0','ma1','ma2','ma3'],panes:['map0','map1','map2','map3']},
+  ad:{tabs:[],panes:['adp0','adp1','adp2','adp3']}
+};
+function swTab(g,i){
+  const grp=tabGroups[g];
+  if(!grp)return;
+  grp.panes.forEach((p,j)=>{const el=document.getElementById(p);if(el)el.classList.toggle('on',j===i);});
+  grp.tabs.forEach((t,j)=>{const el=document.getElementById(t);if(el)el.classList.toggle('on',j===i);});
+}
+// init admin tabs via event
+document.querySelectorAll('#pg-admin .tbar .tab').forEach((b,i)=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#pg-admin .tbar .tab').forEach((t,j)=>t.classList.toggle('on',j===i));
+    ['adp0','adp1','adp2','adp3'].forEach((p,j)=>{const el=document.getElementById(p);if(el)el.classList.toggle('on',j===i);});
+  });
+});
+
+// ── CASTRAÇÃO ────────────────────────
+function updLocal(){
+  const v=parseInt(document.getElementById('lsel').value);
+  const el=document.getElementById('local-msg');
+  if(v===0){el.className='alrt alrt-err';el.innerHTML='🔴 Sem vagas disponíveis. Escolha outro local.';}
+  else if(v<=3){el.className='alrt alrt-warn';el.innerHTML='⚠️ Apenas '+v+' vagas! Tempo estimado: 15 dias.';}
+  else{el.className='alrt alrt-ok';el.innerHTML='✅ '+v+' vagas disponíveis. Tempo estimado de espera: 5 dias.';}
+}
+let instrSel='Dra. Carla Mendes';
+function selInst(el,nome){
+  document.querySelectorAll('.instr-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');instrSel=nome;
+  const msg=document.getElementById('inst-sel-msg');
+  if(msg){msg.textContent='✓ '+nome+' selecionado(a)';}
+}
+function submitCast(){
+  const p='ARC-'+Math.floor(Math.random()*9000+1000);
+  toast('✅ Cadastro enviado! Protocolo: '+p,'s');
+  setTimeout(()=>go('minha-area'),1400);
+}
+
+// ── RESGATE ────────────────────────
+function updPriority(){
+  const v=document.getElementById('tipo-occ').value;
+  const el=document.getElementById('priority-badge');
+  if(!el)return;
+  const msgs={ferido:'<div class="alrt alrt-err">🔴 <strong>Prioridade máxima</strong> — Despacho em até 1 hora.</div>',maus:'<div class="alrt alrt-warn">🟡 <strong>Alta prioridade</strong> — Despacho em até 4 horas.</div>',abandono:'<div class="alrt alrt-info">🔵 <strong>Prioridade normal</strong> — Atendimento em até 24h.</div>',preso:'<div class="alrt alrt-err">🔴 <strong>Prioridade máxima</strong> — Despacho imediato.</div>',acidente:'<div class="alrt alrt-warn">🟡 <strong>Alta prioridade</strong> — Despacho em até 2 horas.</div>'};
+  el.innerHTML=msgs[v]||msgs.ferido;
+}
+function submitResgate(){
+  const p='RES-'+Math.floor(Math.random()*9000+1000);
+  toast('🚨 Ocorrência registrada! Protocolo: '+p,'s');
+}
+
+// ── ADOÇÃO ────────────────────────
+function openAnimal(nome,tipo,info,peso,desc,org){
+  document.getElementById('m-aname').textContent='🐾 '+nome;
+  const img=tipo==='dog'?'🐕':'🐈';
+  const imgBg=tipo==='dog'?'#d8ecb8':'#fde8dc';
+  document.getElementById('m-abody').innerHTML=`
+    <div style="height:160px;background:${imgBg};border-radius:var(--r12);display:flex;align-items:center;justify-content:center;font-size:5rem;margin-bottom:1.2rem;">${img}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;"><span class="badge bg">Castrado</span><span class="badge bb">Vacinado</span><span class="badge bg">Vermifugado</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.2rem;">
+      <div style="padding:.8rem;background:var(--cream);border-radius:var(--r8);"><div style="font-size:.72rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.2rem;">Detalhes</div><div style="font-size:.875rem;color:var(--ink2);">${info}</div></div>
+      <div style="padding:.8rem;background:var(--cream);border-radius:var(--r8);"><div style="font-size:.72rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.2rem;">Peso</div><div style="font-size:.875rem;color:var(--ink2);">${peso}</div></div>
+    </div>
+    <div style="padding:.9rem;background:var(--cream);border-radius:var(--r8);margin-bottom:1.2rem;"><div style="font-size:.72rem;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;">Personalidade</div><p style="font-size:.875rem;color:var(--ink2);line-height:1.7;">${desc}</p></div>
+    <div style="font-size:.8rem;color:var(--ink4);margin-bottom:1.2rem;">🤝 Cadastrado por: <b style="color:var(--ink2)">${org}</b></div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot sage">✓</div><div class="tl-content"><div class="tl-title">Castração realizada</div><div class="tl-sub">Fev/2025 · Centro de Zoonoses</div></div></div>
+      <div class="tl-item"><div class="tl-dot sky">✓</div><div class="tl-content"><div class="tl-title">Vacinação em dia</div><div class="tl-sub">Mar/2025 · V8 + Antirrábica</div></div></div>
+      <div class="tl-item"><div class="tl-dot amber">🏠</div><div class="tl-content"><div class="tl-title">Disponível para adoção</div><div class="tl-sub">Abr/2025</div></div></div>
+    </div>
+    <button class="btn btn-rust btn-full btn-lg" style="margin-top:1.2rem;" onclick="closeM('m-animal');openAdocao('${nome}','${info}','${desc}')">❤️ Iniciar processo de adoção</button>`;
+  document.getElementById('m-animal').classList.add('on');
+}
+function openAdocao(nome,info,desc){
+  document.getElementById('m-ainfo').innerHTML='<b>'+nome+'</b> · '+info+'<br><small>'+desc+'</small>';
+  document.getElementById('m-adocao').classList.add('on');
+}
+function submitAdocao(){
+  closeM('m-adocao');
+  const p='ARC-'+Math.floor(Math.random()*9000+1000);
+  toast('❤️ Solicitação enviada! Protocolo: '+p,'s');
+  setTimeout(()=>go('minha-area'),1400);
+}
+function openONG(){document.getElementById('m-ong').classList.add('on');}
+
+// ── AGENDA ────────────────────────
+let evDone=[];
+function confirmEv(nome){
+  if(evDone.includes(nome)){toast('Você já confirmou: '+nome,'w');return;}
+  evDone.push(nome);
+  const lista=document.getElementById('ev-list');
+  const empty=document.getElementById('ev-empty');
+  if(empty)empty.remove();
+  const d=document.createElement('div');
+  d.style.cssText='padding:9px 12px;background:var(--sage6);border-radius:var(--r8);font-size:.8rem;display:flex;justify-content:space-between;align-items:center;';
+  d.innerHTML='<span style="color:var(--sage2);">✅ '+nome+'</span><span class="badge bg">Confirmado</span>';
+  lista.appendChild(d);
+  toast('📅 Presença confirmada: '+nome,'s');
+}
+
+// ── INSTRUTORES ────────────────────
+function openRating(nome){
+  document.getElementById('m-rname').textContent=nome;
+  document.getElementById('m-rating').classList.add('on');
+}
+let ratingVal=4;
+function setRating(v){
+  ratingVal=v;
+  document.querySelectorAll('.rate-star').forEach((s,i)=>s.classList.toggle('lit',i<v));
+}
+function submitRating(){
+  closeM('m-rating');
+  toast('⭐ Avaliação enviada! Obrigado pelo feedback.','s');
+}
+
+// ── MINHA ÁREA ────────────────────
+function maView(id){
+  document.querySelectorAll(".ma-view").forEach(v=>v.classList.remove("on"));
+  document.querySelectorAll(".ma-tab").forEach(t=>t.classList.remove("on"));
+  const el=document.getElementById("ma-"+id);
+  if(el)el.classList.add("on");
+  const tab=document.getElementById("mat-"+id);
+  if(tab)tab.classList.add("on");
+}
+function consultarArea(){
+  toast("Solicitações carregadas!","s");
+}
+
+function openAddInfo(){document.getElementById('m-addinfo').classList.add('on');}
+// ── ADMIN ────────────────────────
+function adminAprovar(btn){
+  const row=btn.closest('tr');
+  const badge=row.querySelector('.badge');
+  badge.textContent='Aprovado ✓';badge.className='badge bg';
+  row.querySelector('td:last-child').innerHTML='<span style="font-size:.75rem;color:var(--ink4);">Concluído</span>';
+  toast('Solicitação aprovada!','s');
+}
+
+// ── MODAL ────────────────────────
+function closeM(id){document.getElementById(id).classList.remove('on');}
+document.querySelectorAll('.mbk').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on');}));
+
+// ── TOAST ────────────────────────
+function toast(msg,type){
+  const c=document.getElementById('tstack');
+  const t=document.createElement('div');
+  t.className='toast '+(type||'');
+  t.textContent=msg;
+  c.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('on')));
+  setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.remove(),400);},3500);
+}
+// nav footer links
+document.querySelectorAll('footer span[onclick]').forEach(s=>s.addEventListener('mouseover',()=>s.style.color='rgba(255,255,255,.9)'));
+</script>
+</body>
+</html>
